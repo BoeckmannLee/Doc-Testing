@@ -1,0 +1,152 @@
+{
+  "product": "Stylized Liquid Toolkit",
+  "version": "1.0.1",
+  "engine": "5.8",
+  "source_site": "https://stylized-liquid-toolkit-docs.observantradish3.chatgpt.site",
+  "source_review_date": "2026-11-21",
+  "source_kind": "Reviewed local working copy of the ChatGPT Site; includes updates beyond the published snapshot",
+  "migrated_pages": 28,
+  "rewritten_links": 165,
+  "pages": [
+    {
+      "source": "README.md",
+      "destination": "docs/stylized-liquid-toolkit/overview.md",
+      "source_sha256": "4e6ac51c76cbea020275226c70e7b5ad299021e4603212f933cf498a319f7208"
+    },
+    {
+      "source": "QuickStart.md",
+      "destination": "docs/stylized-liquid-toolkit/quick-start.md",
+      "source_sha256": "3028630b3e61c53b76bf92e39868e6b5cd337de47b03049be1e553c5b25960d5"
+    },
+    {
+      "source": "DemoExamples.md",
+      "destination": "docs/stylized-liquid-toolkit/demo-examples.md",
+      "source_sha256": "deacf574b86d30eb3d309aa09913dd61c10dc3661799520568c765a9e467f59d"
+    },
+    {
+      "source": "UIIntegration.md",
+      "destination": "docs/stylized-liquid-toolkit/ui-integration.md",
+      "source_sha256": "bd127922b4ea99eb354f15f33354d5b8101e4e5a502c5294a164ef0266fe3ac2"
+    },
+    {
+      "source": "WorldSpaceContainers.md",
+      "destination": "docs/stylized-liquid-toolkit/world-space-containers.md",
+      "source_sha256": "317577d85aa16f7cb7f62b98fba494b52b9bffeca2ce35f16ffc521cc2284009"
+    },
+    {
+      "source": "ContainerProfiles.md",
+      "destination": "docs/stylized-liquid-toolkit/container-profiles.md",
+      "source_sha256": "d9299f68c901c7a051e8578b04c5c00b46bb0900b604caf6dbb88daaa69ae96a"
+    },
+    {
+      "source": "ProfileCatalog.md",
+      "destination": "docs/stylized-liquid-toolkit/profile-catalog.md",
+      "source_sha256": "a3ca79ebd241a94b1edbef413b6d383602a73ce04ef9f761e23812f53a738e29"
+    },
+    {
+      "source": "MaterialParameters.md",
+      "destination": "docs/stylized-liquid-toolkit/material-parameters.md",
+      "source_sha256": "1d775ba99cdaa36ebdee5998a3721bb43780a4b237618cfb5437920ab2c77654"
+    },
+    {
+      "source": "AppearanceRecipes.md",
+      "destination": "docs/stylized-liquid-toolkit/appearance-recipes.md",
+      "source_sha256": "1ce672252a2035fa2a0ecaebe7b152f4c3988c01695509d55c7ac2fcb3482ff2"
+    },
+    {
+      "source": "TranslucentFlasks.md",
+      "destination": "docs/stylized-liquid-toolkit/translucent-flasks.md",
+      "source_sha256": "8b01664fda39fad636a80edc7e47e5b6a95200ead62ee9ac701119fcbbc5ea28"
+    },
+    {
+      "source": "NiagaraBubbles.md",
+      "destination": "docs/stylized-liquid-toolkit/niagara-bubbles.md",
+      "source_sha256": "94eff0feea9e3e719c7632292fa611888994e3ac33f5402b149d8b3f4ff8097e"
+    },
+    {
+      "source": "PhysicsResponsiveSlosh.md",
+      "destination": "docs/stylized-liquid-toolkit/physics-responsive-slosh.md",
+      "source_sha256": "32b55d68b53711831e0c4a1157e8280522bf45624f44d986124e518ce4b1b41d"
+    },
+    {
+      "source": "ValueSources.md",
+      "destination": "docs/stylized-liquid-toolkit/value-sources.md",
+      "source_sha256": "cc1f73afb5edf7c4042df43c2c0c9799ec3ee0da54b15c760bd3a0876fdd69c2"
+    },
+    {
+      "source": "GASIntegration.md",
+      "destination": "docs/stylized-liquid-toolkit/gas-integration.md",
+      "source_sha256": "7a532e2f380020eea215076946fa9ed73a24affc642deb3a18e73eb7a63b65c9"
+    },
+    {
+      "source": "Multiplayer.md",
+      "destination": "docs/stylized-liquid-toolkit/multiplayer.md",
+      "source_sha256": "0c12f431b6f8489761c8b7da789b76a590bb069db2ed111e8634f498c2cf3ee8"
+    },
+    {
+      "source": "APIReference.md",
+      "destination": "docs/stylized-liquid-toolkit/api-reference.md",
+      "source_sha256": "bec43747af2716d16e64c0e902049fc9f6bf3700e937e910607d50cc50491c1b"
+    },
+    {
+      "source": "Troubleshooting.md",
+      "destination": "docs/stylized-liquid-toolkit/troubleshooting.md",
+      "source_sha256": "975bb2130c3daa075699aa75c582697651ea68f7df4f6ed362a637d394f1d0e7"
+    },
+    {
+      "source": "KnownLimitations.md",
+      "destination": "docs/stylized-liquid-toolkit/known-limitations.md",
+      "source_sha256": "f4709f1d300a1cbf3ececf99d50467933d90b9e4ab503ff21b9cf6c242b17d2a"
+    },
+    {
+      "source": "ThirdPartyNotices.md",
+      "destination": "docs/stylized-liquid-toolkit/third-party-notices.md",
+      "source_sha256": "c1539bb984ec73f8c595505146806c75cc83bccdb90b7c1cf5ffa055729e649a"
+    },
+    {
+      "source": "Materials/AssetCatalog.md",
+      "destination": "docs/stylized-liquid-toolkit/materials/asset-catalog.md",
+      "source_sha256": "5773955abcd112a45dc2f631d0ffd1aa364ff7a24e38d820f97988553728fb72"
+    },
+    {
+      "source": "Materials/UI.md",
+      "destination": "docs/stylized-liquid-toolkit/materials/ui.md",
+      "source_sha256": "95415bd5ce5e7666fcb9a6198175775bd610d31ebe3738d54074b18e7e9d39d5"
+    },
+    {
+      "source": "Materials/UILegacy.md",
+      "destination": "docs/stylized-liquid-toolkit/materials/ui-legacy.md",
+      "source_sha256": "0273e1c0c6f61f2708770e0d8786d788fd5cc3b20630cf2373b7f149fcc858b1"
+    },
+    {
+      "source": "Materials/Body.md",
+      "destination": "docs/stylized-liquid-toolkit/materials/body.md",
+      "source_sha256": "3c451a2e87b8e4a929eadb1a7b2425b5033fc0a5fd5b8598fd699d4411c49590"
+    },
+    {
+      "source": "Materials/Surface.md",
+      "destination": "docs/stylized-liquid-toolkit/materials/surface.md",
+      "source_sha256": "732ba7178625af92d5fe6daeb0c4c3b9a451e0de195d9dc6bc609b23277c21bf"
+    },
+    {
+      "source": "Materials/Glass.md",
+      "destination": "docs/stylized-liquid-toolkit/materials/glass.md",
+      "source_sha256": "b478f47773fbcfd65ad96880d27ea3a934c3b345b7c435b7c36a6a2eddb6b5f6"
+    },
+    {
+      "source": "Materials/TranslucentBody.md",
+      "destination": "docs/stylized-liquid-toolkit/materials/translucent-body.md",
+      "source_sha256": "c56231510ad76a84a6a006b262c21a86b54e06be08d7594936dfd2d3b75a0cbe"
+    },
+    {
+      "source": "Materials/TranslucentSurface.md",
+      "destination": "docs/stylized-liquid-toolkit/materials/translucent-surface.md",
+      "source_sha256": "0a9c95a42a07791f7e7d052504ee2b22a651986e4167c8e792db0fef2a5e20d0"
+    },
+    {
+      "source": "Materials/Niagara.md",
+      "destination": "docs/stylized-liquid-toolkit/materials/niagara.md",
+      "source_sha256": "958f90648daadbaf461013f395e6660c16dc941e186c1c493a9c01d6bfeb7568"
+    }
+  ]
+}

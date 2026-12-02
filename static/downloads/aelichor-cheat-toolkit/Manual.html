@@ -1,0 +1,1371 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aelichor Cheat Toolkit 1.0.0 — Offline Manual</title>
+<style>
+:root{color-scheme:light dark;font-family:"Segoe UI",system-ui,sans-serif;line-height:1.7;font-size:16px;background:#101821;color:#e2eaf1}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}header{padding:2rem;border-bottom:1px solid #354859}header p{color:#b5c8d4;margin:0}h1{line-height:1.2}a{color:#83e0cc}button,input{font:inherit;padding:.65rem .9rem;border-radius:.4rem;border:1px solid #537080;background:#172a38;color:inherit}button{cursor:pointer}input{width:min(100%,38rem)}.toolbar{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1rem;align-items:center}.layout{display:grid;grid-template-columns:17rem minmax(0,1fr)}nav{padding:1.5rem;border-right:1px solid #354859}nav a{display:block;padding:.3rem 0}main{max-width:75rem;padding:0 2rem 3rem;min-width:0}.chapter{padding-top:2rem;margin-bottom:2rem;border-bottom:1px solid #354859;overflow-wrap:anywhere}.chapter:target{scroll-margin-top:1rem}h2,h3{line-height:1.3;margin-top:2rem}pre{background:#172a38;padding:1rem;overflow:auto;border-radius:.5rem}code{font-family:Consolas,monospace;font-size:.9em}table{border-collapse:collapse;display:block;overflow:auto;max-width:100%;margin:1rem 0}th,td{padding:.65rem;border:1px solid #537080;text-align:left;vertical-align:top}.note{padding:1rem;border-left:3px solid #83e0cc;background:#172a38}.status{color:#b5c8d4}li{margin:.25rem 0}input[type=checkbox]{width:auto}@media(max-width:800px){.layout{grid-template-columns:1fr}nav{border-right:0;border-bottom:1px solid #354859}header{padding:1.5rem}main{padding:0 1.5rem 2rem}}@media print{:root{color-scheme:light;background:white;color:black}header{padding:0}.toolbar,nav{display:none}.layout{display:block}main{max-width:none;padding:0}.chapter[hidden]{display:block!important}a{color:inherit}pre{white-space:pre-wrap}table{display:table;font-size:10pt}th,td{padding:.3rem}.chapter{break-before:page}.note{background:#eee}}
+</style></head><body><header><h1>Aelichor Cheat Toolkit</h1><p>Version 1.0.0 · Unreal Engine 5.7 / 5.8 · Windows x64</p><p>Release documentation and Workshop guides. This manual works offline.</p><div class="toolbar"><label for="search">Search chapters</label><input id="search" type="search" placeholder="Command, setting, or topic"><button type="button" id="print">Print / PDF</button><span class="status" id="status" role="status" aria-live="polite"></span></div></header><div class="layout"><nav aria-label="Manual chapters"><a href="#overview" data-chapter="overview">Aelichor Cheat Toolkit</a><a href="#quick-start" data-chapter="quick-start">Quick start</a><a href="#provider-integration" data-chapter="provider-integration">Provider integration</a><a href="#multiplayer-and-security" data-chapter="multiplayer-and-security">Multiplayer and security</a><a href="#api-reference" data-chapter="api-reference">API reference</a><a href="#console-commands" data-chapter="console-commands">Console commands</a><a href="#changelog" data-chapter="changelog">Changelog</a><a href="#verification-console-gameplay" data-chapter="verification-console-gameplay">Console gameplay</a><a href="#verification-multiplayer-console" data-chapter="verification-multiplayer-console">Multiplayer console</a><a href="#verification-max-health" data-chapter="verification-max-health">MaxHealth and HUD</a><a href="#verification-ai-pause" data-chapter="verification-ai-pause">AI pause</a><a href="#verification-menu-input" data-chapter="verification-menu-input">Menu input lock</a><a href="#verification-packaging" data-chapter="verification-packaging">Packaging compatibility</a><a href="#publisher-packaging" data-chapter="publisher-packaging">Publisher packaging guide</a><a href="#publisher-release-test-plan" data-chapter="publisher-release-test-plan">Release test plan</a><a href="#using-the-toolkit" data-chapter="using-the-toolkit">Using the toolkit</a><a href="#settings" data-chapter="settings">Settings reference</a><a href="#troubleshooting" data-chapter="troubleshooting">Troubleshooting</a></nav><main><section class="chapter" id="overview" aria-label="Aelichor Cheat Toolkit"><h1 id="overview--aelichorcheattoolkit">AelichorCheatToolkit</h1>
+<p>A drop-in, server-authoritative runtime cheat menu and extension framework for Unreal Engine projects.</p>
+<p>The plugin is intentionally self-contained. Enabling it does not require replacing a GameMode, PlayerController, PlayerState, pawn, HUD, or UI framework. The built-in interface is native Slate, the networking bridge is spawned transiently, and all runtime systems are excluded from Shipping builds.</p>
+<h2 id="overview--features">Features</h2>
+<ul>
+<li>Configurable runtime menu hotkey, <code>K</code> by default.</li>
+<li>Configurable pause hotkey, <code>Pause/Break</code> by default.</li>
+<li>Standalone, listen-server, and permission-gated client/server workflows.</li>
+<li>Gameplay Ability System attribute discovery and authoritative base-value editing.</li>
+<li>Extensible inventory integration through <code>ICheatInventoryProvider</code>.</li>
+<li>Extensible project controls through <code>ICheatProvider</code>.</li>
+<li>Reflection provider component for exposing ordinary UObject properties and functions without writing a custom panel.</li>
+<li>Blueprint library for opening the menu and registering providers without project-class replacement.</li>
+<li>Three native pages: Attributes, Inventory, and Utilities.</li>
+<li>Immediate provider-free AI brain/service and navigation pause with state-preserving resume.</li>
+<li>God mode, enemy-tag and AI controls, gameplay-tag controls, teleportation, pause, and time controls.</li>
+<li>19 registered console commands with help and authoritative snapshots.</li>
+<li>Secure defaults: remote clients are denied until explicitly enabled.</li>
+<li>No runtime content assets and no required Widget Blueprints.</li>
+</ul>
+<h2 id="overview--installation">Installation</h2>
+<h3 id="overview--fab--engine-installation">Fab / engine installation</h3>
+<ol>
+<li>Install the plugin for the desired Unreal Engine version through Fab or the Epic Games Launcher.</li>
+<li>Enable <strong>AelichorCheatToolkit</strong> in <strong>Edit &gt; Plugins &gt; Tools</strong>.</li>
+<li>Restart the editor when prompted.</li>
+<li>Open <strong>Project Settings &gt; Plugins &gt; AelichorCheatToolkit</strong>.</li>
+<li>Start PIE or Standalone and press <code>K</code>.</li>
+</ol>
+<h3 id="overview--project-plugin-installation">Project plugin installation</h3>
+<p>Copy the <code>AelichorCheatToolkit</code> folder to:</p>
+<pre><code class="language-text">YourProject/Plugins/AelichorCheatToolkit
+</code></pre>
+<p>Regenerate project files for a C++ project, build, enable the plugin, and restart the editor.</p>
+<p>The plugin declares Unreal's Gameplay Abilities engine plugin as its one feature dependency because the built-in Attributes tab supports GAS. Projects without an Ability System Component can still use every other part of the toolkit; the Attributes tab simply remains empty.</p>
+<h2 id="overview--runtime-footprint">Runtime footprint</h2>
+<p>When enabled in a non-Shipping gameplay world, the plugin creates:</p>
+<ul>
+<li>local input handling for active local players; the dedicated pause hotkey registers only for the primary local player;</li>
+<li>one provider registry per gameplay world;</li>
+<li>one transient, owner-only bridge per permitted PlayerController on the authority;</li>
+<li>provider subsystems only for built-in global tools such as pause;</li>
+<li>internal authority-side AI pause bookkeeping that restores owned tick/path state.</li>
+</ul>
+<p>No project gameplay class is replaced or modified. Remote bridges are not spawned when remote-client access is disabled.</p>
+<p>The plugin contains code only: <code>CanContainContent</code> is disabled, and there is no <code>Content</code> directory or runtime content mount.</p>
+<h2 id="overview--security-defaults">Security defaults</h2>
+<p>The marketplace defaults are deliberately conservative:</p>
+<pre><code class="language-ini">bAllowRemoteClients=False
+bAllowRemoteClientsToTargetOtherPlayers=False
+bAllowRemoteClientsToUseGlobalCommands=False
+</code></pre>
+<p>Shipping builds create none of the cheat subsystems. Treat enabling remote cheats on a public server as an explicit development decision.</p>
+<h2 id="overview--project-integrations">Project integrations</h2>
+<p>Generic providers remain available to project integrations through the public
+C++/Blueprint API. This version has no generic provider console commands or
+project-provider page. The dedicated <code>Aelichor.ToggleGamePause</code> command uses the
+built-in pause provider internally. Use one of three integration paths:</p>
+<ol>
+<li>Add <code>UCheatReflectionProviderComponent</code> to an actor and expose selected properties/actions.</li>
+<li>Implement <code>ICheatProvider</code> for a custom project system.</li>
+<li>Implement <code>ICheatInventoryProvider</code> for a project inventory.</li>
+</ol>
+<p>Blueprint-only projects can call <code>UCheatBlueprintLibrary::RegisterCheatProvider</code> after creating a provider object or component.</p>
+<p>See <a href="#provider-integration">Provider Integration</a> for complete examples.</p>
+<h2 id="overview--documentation">Documentation</h2>
+<ul>
+<li><a href="#quick-start">Getting Started</a></li>
+<li><a href="#provider-integration">Provider Integration</a></li>
+<li><a href="#multiplayer-and-security">Multiplayer and Security</a></li>
+<li><a href="#publisher-packaging">Publisher Packaging Guide</a></li>
+<li><a href="#publisher-release-test-plan">Release Test Plan</a></li>
+<li><a href="#api-reference">API Reference</a></li>
+<li><a href="#console-commands">Console Commands</a></li>
+<li><a href="#verification-console-gameplay">Console Gameplay Verification</a></li>
+<li><a href="#verification-multiplayer-console">Multiplayer Console Verification</a></li>
+<li><a href="#verification-ai-pause">AI Pause Verification</a></li>
+<li><a href="#changelog">Changelog</a></li>
+</ul>
+<h2 id="overview--compatibility-policy">Compatibility policy</h2>
+<p>This release supports Unreal Engine 5.7 and 5.8 on Windows 64-bit. BuildPlugin validation used UE 5.7.4 and UE 5.8.4 with Development Editor, Development game, and Shipping game configurations. Install the package matching your engine branch. See Documentation/14_PackagingVerification.md for the validation scope and clean-project results.</p>
+<h2 id="overview--support-boundary">Support boundary</h2>
+<p>The plugin provides generic interfaces rather than guessing a project's inventory, progression, account, mission, or director implementation. Those systems require a small provider adapter, with examples included in the documentation.</p></section>
+<section class="chapter" id="quick-start" aria-label="Quick start"><h1 id="quick-start--getting-started">Getting Started</h1>
+<h2 id="quick-start--1-enable-the-plugin">1. Enable the plugin</h2>
+<p>Enable <strong>AelichorCheatToolkit</strong> in the Plugins window and restart the editor. The plugin does not require a custom GameMode, controller, pawn, HUD, or CommonUI setup.</p>
+<p>The plugin descriptor enables Unreal's Gameplay Abilities plugin for the optional GAS attribute tools.</p>
+<h2 id="quick-start--2-configure-the-toolkit">2. Configure the toolkit</h2>
+<p>Open:</p>
+<pre><code class="language-text">Project Settings &gt; Plugins &gt; AelichorCheatToolkit
+</code></pre>
+<p>Recommended first-pass settings:</p>
+<ul>
+<li><strong>Enable Cheat Menu:</strong> enabled for development.</li>
+<li><strong>Toggle Key:</strong> <code>K</code> by default.</li>
+<li><strong>Pause Toggle Key:</strong> <code>Pause/Break</code> by default.</li>
+<li><strong>Allow Remote Clients:</strong> disabled unless deliberately testing client-issued cheats.</li>
+<li><strong>Enemy Actor Tag:</strong> leave empty until your project has a matching tag for the kill-enemies utility.</li>
+<li><strong>God Mode Loose Tag:</strong> configure it when your GAS project defines an immunity tag.</li>
+</ul>
+<h2 id="quick-start--3-open-the-menu">3. Open the menu</h2>
+<p>Start PIE or Standalone and press the configured menu key.</p>
+<p>The built-in tabs are:</p>
+<ul>
+<li><strong>Attributes:</strong> active GAS attributes on the selected player.</li>
+<li><strong>Inventory:</strong> data supplied by an inventory provider.</li>
+<li><strong>Utilities:</strong> player, enemy-tag, AI, gameplay-tag, pause, and simulation tools.</li>
+</ul>
+<p>While the toolkit is open, local gameplay movement, camera look, and actions are blocked. Held movement and ability inputs are released when it opens, including automatic fire. Menu controls and text entry remain usable. Closing it restores the local cursor and input state; Escape and the configured menu key also close it. This input lock is always enabled.</p>
+<h2 id="quick-start--4-test-pause">4. Test pause</h2>
+<p>Press the configured pause hotkey. The default mode uses near-zero global time dilation so Slate input and network processing continue. The previous dilation is restored on resume.</p>
+<p>Select <strong>Authoritative Game Pause</strong> in settings when the project specifically requires Unreal's real pause path.</p>
+<h2 id="quick-start--5-test-multiplayer-permissions">5. Test multiplayer permissions</h2>
+<p>The defaults deny remote clients. For a controlled development server:</p>
+<pre><code class="language-ini">[/Script/AelichorCheatToolkit.CheatDeveloperSettings]
+bAllowRemoteClients=True
+</code></pre>
+<p>To permit remote world-wide controls such as pause, AI control, cleanup, or provider actions:</p>
+<pre><code class="language-ini">bAllowRemoteClientsToUseGlobalCommands=True
+</code></pre>
+<p>Do not use these settings on an untrusted public server.</p>
+<h2 id="quick-start--6-add-project-integrations">6. Add project integrations</h2>
+<p>Built-in attributes require no adapter. Inventory and project-specific systems use interfaces:</p>
+<ul>
+<li><code>ICheatInventoryProvider</code></li>
+<li><code>ICheatProvider</code></li>
+<li><code>UCheatReflectionProviderComponent</code></li>
+</ul>
+<p>Continue with <a href="#provider-integration">Provider Integration</a>.</p>
+<h2 id="quick-start--blank-project-smoke-test">Blank-project smoke test</h2>
+<p>Before shipping a plugin package for an engine version:</p>
+<ol>
+<li>Create a blank C++ project.</li>
+<li>Enable only AelichorCheatToolkit and its required Gameplay Abilities dependency.</li>
+<li>Compile Development Editor.</li>
+<li>Run PIE and open/close the menu.</li>
+<li>Verify the menu displays an empty Attributes and Inventory state without warnings.</li>
+<li>Test pause and resume.</li>
+<li>Package Development and Shipping builds.</li>
+<li>Confirm Shipping creates no cheat bridge or hotkey behavior.</li>
+</ol></section>
+<section class="chapter" id="provider-integration" aria-label="Provider integration"><h1 id="provider-integration--provider-integration">Provider Integration</h1>
+<p>The toolkit separates networking from project data. Providers describe fields
+and actions for project integrations through the public C++/Blueprint API.
+This version exposes no generic provider console commands or provider editor
+page. The stock menu contains Attributes, Inventory, and Utilities.
+<code>Aelichor.ToggleGamePause</code> retains its fixed route to the built-in GamePause
+provider. Custom provider UI or command entry points require project integration.</p>
+<h2 id="provider-integration--option-a-reflection-provider-component">Option A: reflection provider component</h2>
+<p>Add <code>UCheatReflectionProviderComponent</code> to an actor that exists on the authority.</p>
+<p>Configure:</p>
+<ul>
+<li><strong>Provider Id:</strong> stable and unique, for example <code>ProjectDebug</code>.</li>
+<li><strong>Target Component Name:</strong> optional component on the owner.</li>
+<li><strong>Exposed Properties:</strong> property paths such as <code>SpawnSettings.MaxEnemies</code>.</li>
+<li><strong>Exposed Actions:</strong> function names with no parameters or one <code>FVector</code> parameter.</li>
+</ul>
+<p>In editor builds, properties can also opt in through metadata:</p>
+<pre><code class="language-cpp">UPROPERTY(EditAnywhere, meta=(SparkCheat, ClampMin=&quot;0&quot;, ClampMax=&quot;500&quot;))
+int32 MaximumEnemies = 100;
+</code></pre>
+<p>Use <code>SparkCheatReadOnly</code> to display a property without allowing mutation.</p>
+<p>Editor metadata is stripped from non-editor game builds. For packaged Development games,
+configure <code>ExposedProperties</code> and <code>ExposedActions</code> explicitly on the component. These serialized
+definitions remain available without editor metadata; omitted labels fall back to property names.</p>
+<h2 id="provider-integration--option-b-custom-provider">Option B: custom provider</h2>
+<p>Implement <code>ICheatProvider</code> on an actor, component, or subsystem and register it with <code>UCheatProviderRegistrySubsystem</code>.</p>
+<pre><code class="language-cpp">UCLASS(ClassGroup=(Debug), meta=(BlueprintSpawnableComponent))
+class UExampleCheatProviderComponent
+    : public UActorComponent
+    , public ICheatProvider
+{
+    GENERATED_BODY()
+
+public:
+    virtual FName GetCheatProviderId_Implementation() const override
+    {
+        return TEXT(&quot;ExampleSpawner&quot;);
+    }
+
+    virtual void BuildCheatFields_Implementation(
+        TArray&lt;FCheatFieldEntry&gt;&amp; OutFields) const override
+    {
+        FCheatFieldEntry&amp; Field = OutFields.AddDefaulted_GetRef();
+        Field.ProviderId = TEXT(&quot;ExampleSpawner&quot;);
+        Field.FieldId = TEXT(&quot;Budget&quot;);
+        Field.Category = TEXT(&quot;Spawner&quot;);
+        Field.Label = TEXT(&quot;Budget&quot;);
+        Field.ValueType = ECheatValueType::Float;
+        Field.SerializedValue = LexToString(Budget);
+        Field.bHasMin = true;
+        Field.MinValue = 0.0;
+        Field.bHasMax = true;
+        Field.MaxValue = 10000.0;
+    }
+
+    virtual bool SetCheatField_Implementation(
+        FName FieldId,
+        const FString&amp; SerializedValue,
+        FString&amp; OutMessage) override
+    {
+        if (FieldId != TEXT(&quot;Budget&quot;) ||
+            !LexTryParseString(Budget, *SerializedValue))
+        {
+            OutMessage = TEXT(&quot;Invalid budget value.&quot;);
+            return false;
+        }
+
+        Budget = FMath::Clamp(Budget, 0.0f, 10000.0f);
+        OutMessage = FString::Printf(TEXT(&quot;Budget set to %.1f.&quot;), Budget);
+        return true;
+    }
+
+private:
+    UPROPERTY()
+    float Budget = 100.0f;
+};
+</code></pre>
+<p>Register during <code>BeginPlay</code> and unregister during <code>EndPlay</code>:</p>
+<pre><code class="language-cpp">UCheatProviderRegistrySubsystem* Registry =
+    GetWorld()-&gt;GetSubsystem&lt;UCheatProviderRegistrySubsystem&gt;();
+Registry-&gt;RegisterProvider(this);
+</code></pre>
+<p>Provider IDs must be unique within a world. Player-scoped providers should include a stable player identifier in the provider ID.</p>
+<h2 id="provider-integration--actions">Actions</h2>
+<p>Add an action in <code>BuildCheatActions</code>:</p>
+<pre><code class="language-cpp">FCheatActionEntry&amp; Action = OutActions.AddDefaulted_GetRef();
+Action.ProviderId = TEXT(&quot;ExampleSpawner&quot;);
+Action.ActionId = TEXT(&quot;SpawnAtCursor&quot;);
+Action.Category = TEXT(&quot;Spawner&quot;);
+Action.Label = TEXT(&quot;Spawn at Cursor&quot;);
+Action.Description = TEXT(&quot;Spawns a test actor at the traced cursor position.&quot;);
+Action.bRequiresWorldLocation = true;
+</code></pre>
+<p>Handle it in <code>ExecuteCheatAction</code>. Actions requiring a location receive the cursor trace from the requesting client, but the authority must still validate the location before using it.</p>
+<h2 id="provider-integration--inventory-provider">Inventory provider</h2>
+<p>Implement <code>ICheatInventoryProvider</code> on a player-related actor or component.</p>
+<p>The provider supplies:</p>
+<ul>
+<li>current inventory rows;</li>
+<li>an optional curated item catalog;</li>
+<li>grant behavior;</li>
+<li>remove behavior;</li>
+<li>clear behavior.</li>
+</ul>
+<p>The toolkit deliberately does not assume stack semantics, item-definition types, equipment rules, or save behavior.</p>
+<h2 id="provider-integration--authority-and-replication">Authority and replication</h2>
+<p>Provider commands execute on the server through <code>ACheatBridge</code>. A provider that changes replicated state should still follow normal Unreal replication rules and call <code>ForceNetUpdate</code> where appropriate.</p></section>
+<section class="chapter" id="multiplayer-and-security" aria-label="Multiplayer and security"><h1 id="multiplayer-and-security--multiplayer-and-security">Multiplayer and Security</h1>
+<p>The cheat toolkit is a development tool with server-authoritative mutation. Its security model is intentionally conservative, but it is not a replacement for a production administration or identity system.</p>
+<h2 id="multiplayer-and-security--architecture">Architecture</h2>
+<ol>
+<li>A world subsystem on the authority reconciles permitted PlayerControllers.</li>
+<li>Each permitted controller receives one transient <code>ACheatBridge</code> owned by that controller.</li>
+<li>The bridge is owner-only relevant and receives reliable server RPCs.</li>
+<li>The server resolves the requested target and validates configured permissions.</li>
+<li>Attributes, inventory, providers, and utilities execute on the authority.</li>
+<li>The bridge returns an owner-only result and refreshed snapshot.</li>
+</ol>
+<h2 id="multiplayer-and-security--default-permissions">Default permissions</h2>
+<pre><code class="language-ini">bAllowRemoteClients=False
+bAllowRemoteClientsToTargetOtherPlayers=False
+bAllowRemoteClientsToUseGlobalCommands=False
+</code></pre>
+<p>With these defaults:</p>
+<ul>
+<li>Standalone works.</li>
+<li>A listen-server host can use the toolkit.</li>
+<li>Dedicated-server clients do not receive bridges.</li>
+<li>Remote clients cannot request snapshots or mutations.</li>
+<li>No remote world-wide commands are available.</li>
+</ul>
+<h2 id="multiplayer-and-security--permission-layers">Permission layers</h2>
+<h3 id="multiplayer-and-security--allow-remote-clients">Allow Remote Clients</h3>
+<p>Creates owner-only bridges for remote controllers and permits self-targeted commands in non-Shipping builds.</p>
+<h3 id="multiplayer-and-security--allow-remote-clients-to-target-other-players">Allow Remote Clients To Target Other Players</h3>
+<p>Allows an approved remote client to select and modify another PlayerController. Keep this disabled unless the server is fully trusted.</p>
+<h3 id="multiplayer-and-security--allow-remote-clients-to-use-global-commands">Allow Remote Clients To Use Global Commands</h3>
+<p>Allows world-wide provider commands and utilities, including pause, AI control, cleanup, and time dilation.</p>
+<p>Permissions are checked on every server RPC, including snapshots and raw
+commands. Changing client-local settings cannot grant access. Revoking remote
+access removes that client's bridge; revoking target/global permission rejects
+the next request even through an existing bridge. Global permission and
+other-player permission are independent: a global command with an explicit
+other-player target requires both.</p>
+<h2 id="multiplayer-and-security--shipping-builds">Shipping builds</h2>
+<p>The plugin uses compile-time <code>UE_BUILD_SHIPPING</code> guards. In Shipping builds:</p>
+<ul>
+<li>world and local-player cheat subsystems do not create;</li>
+<li>hotkeys are not registered;</li>
+<li>bridges are not spawned;</li>
+<li>commands report disabled if invoked indirectly.</li>
+</ul>
+<p>Still perform the Shipping test in the release matrix. Build configuration and platform integrations can expose mistakes that source review misses.</p>
+<h2 id="multiplayer-and-security--provider-responsibilities">Provider responsibilities</h2>
+<p>The bridge validates coarse permissions. Providers must validate their own data:</p>
+<ul>
+<li>clamp numeric values;</li>
+<li>reject unknown identifiers;</li>
+<li>validate cursor/world locations;</li>
+<li>verify actor ownership and lifecycle;</li>
+<li>avoid loading arbitrary classes supplied by untrusted clients;</li>
+<li>call only authority-safe APIs;</li>
+<li>preserve normal replication and save rules.</li>
+</ul>
+<p>For public administration tools, add a project-specific identity/role check before enabling remote commands. Do not treat possession of the plugin or knowledge of a command name as authentication.</p>
+<h2 id="multiplayer-and-security--logging">Logging</h2>
+<p>Every bridge command logs requester, target, domain, operation, result, and message. Providers should add structured logs for high-impact actions such as currency grants, account progression changes, or destructive world operations.</p>
+<h2 id="multiplayer-and-security--pause-modes">Pause modes</h2>
+<p><strong>Near-Zero Time Dilation</strong> is the marketplace default. It keeps Slate input and network processing alive, making it safer for multiplayer development and ensuring the pause hotkey can resume the simulation.</p>
+<p><strong>Authoritative Game Pause</strong> uses Unreal's game-pause path. It is useful when testing pause-aware ticking, but projects should verify their networking, UI, audio, and input behavior before using it with remote clients.</p>
+<h2 id="multiplayer-and-security--dedicated-servers">Dedicated servers</h2>
+<p>A dedicated server creates bridges only when remote-client access is enabled. This avoids idle replicated actors in the default configuration.</p>
+<h2 id="multiplayer-and-security--recommended-development-profiles">Recommended development profiles</h2>
+<h3 id="multiplayer-and-security--local-development">Local development</h3>
+<pre><code class="language-ini">bAllowRemoteClients=False
+</code></pre>
+<h3 id="multiplayer-and-security--trusted-multiplayer-qa">Trusted multiplayer QA</h3>
+<pre><code class="language-ini">bAllowRemoteClients=True
+bAllowRemoteClientsToTargetOtherPlayers=False
+bAllowRemoteClientsToUseGlobalCommands=False
+</code></pre>
+<h3 id="multiplayer-and-security--trusted-hostadmin-testing">Trusted host/admin testing</h3>
+<p>Enable additional permissions only for authenticated development accounts and private servers.</p></section>
+<section class="chapter" id="api-reference" aria-label="API reference"><h1 id="api-reference--api-reference">API Reference</h1>
+<h2 id="api-reference--zero-code-entry-points">Zero-code entry points</h2>
+<ul>
+<li>Menu hotkey from <code>UCheatDeveloperSettings::ToggleKey</code>.</li>
+<li>Pause hotkey from <code>UCheatDeveloperSettings::PauseToggleKey</code>.</li>
+<li>Project Settings page under <strong>Plugins &gt; AelichorCheatToolkit</strong>.</li>
+</ul>
+<h2 id="api-reference--blueprint-library">Blueprint library</h2>
+<p><code>UCheatBlueprintLibrary</code> exposes:</p>
+<ul>
+<li><code>Is Cheat Toolkit Available</code></li>
+<li><code>Open Cheat Menu</code></li>
+<li><code>Close Cheat Menu</code></li>
+<li><code>Toggle Cheat Menu</code></li>
+<li><code>Is Cheat Menu Open</code></li>
+<li><code>Request Cheat Snapshot</code></li>
+<li><code>Register Cheat Provider</code></li>
+<li><code>Unregister Cheat Provider</code></li>
+</ul>
+<p>Every menu function accepts an optional local-player index. Shipping builds return false and perform no mutation.</p>
+<h2 id="api-reference--core-runtime-types">Core runtime types</h2>
+<h3 id="api-reference--ucheatlocalplayersubsystem"><code>UCheatLocalPlayerSubsystem</code></h3>
+<p>Owns local hotkey handling, native Slate presentation, authoritative snapshot cache, cursor/input transitions, and client bridge binding.</p>
+<h3 id="api-reference--acheatbridge"><code>ACheatBridge</code></h3>
+<p>Transient owner-only replicated actor. Receives reliable server commands, performs permission checks, builds player snapshots, invokes providers, and sends results to its owning client.</p>
+<h3 id="api-reference--ucheatbridgeworldsubsystem"><code>UCheatBridgeWorldSubsystem</code></h3>
+<p>Authority-only bridge lifecycle manager. It only creates bridges for remote controllers when remote access is enabled.</p>
+<h3 id="api-reference--ucheatproviderregistrysubsystem"><code>UCheatProviderRegistrySubsystem</code></h3>
+<p>World registry for generic and inventory providers. Providers can register from C++, Blueprint, or the Blueprint library.</p>
+<h3 id="api-reference--upausecheatprovidersubsystem"><code>UPauseCheatProviderSubsystem</code></h3>
+<p>Global pause/resume provider. Supports authoritative game pause and near-zero time dilation.</p>
+<h2 id="api-reference--internal-ai-pause-state">Internal AI pause state</h2>
+<p><code>UCheatAIPauseSubsystem</code> is an internal authority-side world subsystem used by
+PauseAI/ResumeAI. It is not a provider and requires no registration or project
+adapter. It snapshots brain tick eligibility/enabled flags, logic pause ownership,
+and active path request IDs. A paused brain cannot re-enable itself through task
+callbacks. Resume restores only owned state; stopped trees are not restarted.</p>
+<h2 id="api-reference--extension-interfaces">Extension interfaces</h2>
+<h3 id="api-reference--icheatprovider"><code>ICheatProvider</code></h3>
+<p>Use for project-specific fields and actions.</p>
+<p>Required behavior:</p>
+<ul>
+<li>return a stable provider ID;</li>
+<li>append fields and actions to snapshots;</li>
+<li>validate and apply field changes;</li>
+<li>validate and execute actions.</li>
+</ul>
+<h3 id="api-reference--icheatinventoryprovider"><code>ICheatInventoryProvider</code></h3>
+<p>Use for project inventory semantics. The interface owns snapshot rows, catalog entries, grants, removals, and clearing.</p>
+<h2 id="api-reference--data-structures">Data structures</h2>
+<h3 id="api-reference--fcheatfieldentry"><code>FCheatFieldEntry</code></h3>
+<p>Describes a provider field in the authoritative snapshot:</p>
+<ul>
+<li>provider and field IDs;</li>
+<li>category, label, and description;</li>
+<li>value type and serialized value;</li>
+<li>read-only state;</li>
+<li>optional numeric range.</li>
+</ul>
+<h3 id="api-reference--fcheatactionentry"><code>FCheatActionEntry</code></h3>
+<p>Describes a provider action and whether it requires a cursor-derived world location.</p>
+<h3 id="api-reference--fcheatcommand"><code>FCheatCommand</code></h3>
+<p>Network command envelope containing domain, operation, selected player, provider, target ID, value, quantity, and optional world location.</p>
+<h3 id="api-reference--fcheatsnapshot"><code>FCheatSnapshot</code></h3>
+<p>Owner-only presentation snapshot containing players, attributes, inventory, fields, and actions.</p>
+<h2 id="api-reference--convenience-components">Convenience components</h2>
+<h3 id="api-reference--ucheatreflectionprovidercomponent"><code>UCheatReflectionProviderComponent</code></h3>
+<p>Exposes selected UObject properties and functions through generic provider commands. The stock menu has three pages and no project-provider editor.</p>
+<h2 id="api-reference--configuration">Configuration</h2>
+<p><code>UCheatDeveloperSettings</code> controls availability, remote permissions, hotkeys, pause behavior, value limits, optional actor-tag conventions, and optional GAS tags.</p>
+<h2 id="api-reference--module-dependency-for-c-adapters">Module dependency for C++ adapters</h2>
+<p>A project module that includes public toolkit headers should add:</p>
+<pre><code class="language-csharp">PublicDependencyModuleNames.Add(&quot;AelichorCheatToolkit&quot;);
+</code></pre>
+<p>Use a private dependency instead when toolkit types are confined to private implementation files.</p>
+<h2 id="api-reference--packaged-game-reflection">Packaged game reflection</h2>
+<p>Use explicit ExposedProperties and ExposedActions in packaged Development games. Metadata-driven SparkCheat auto-discovery is available only in editor builds.</p></section>
+<section class="chapter" id="console-commands" aria-label="Console commands"><h1 id="console-commands--console-commands">Console commands</h1>
+<p>The current toolkit registers <strong>19 commands</strong>. In a non-Shipping game or PIE session, open Unreal's console with <code>~</code> and type
+<code>Aelichor.Help</code>. Every command is registered for autocomplete and supports the
+standard Unreal <code>?</code> help suffix. <code>Aelichor.List</code> prints an authoritative snapshot
+of players, attributes, inventory/catalog IDs, provider fields, and provider actions.
+Results appear in the game console and Output Log (<code>LogAelichorCheatConsole</code>).</p>
+<p>Player commands target yourself, independently of the menu's selected player.
+Append <code>-Player=&lt;id&gt;</code> to target a player ID shown by <code>Aelichor.List</code>.
+Commands use the same server bridge, enable setting, and remote-client/target/global
+permissions as the menu. They are not registered in Shipping builds.
+Angle brackets are required values. Square brackets are optional; omit the brackets
+when typing commands. Quote IDs or values containing spaces.</p>
+<h2 id="console-commands--player-world-and-time">Player, world, and time</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Aelichor.ToggleGodMode</code></td>
+<td>Toggle god mode for the target player.</td>
+</tr>
+<tr>
+<td><code>Aelichor.TeleportToCursor [X Y Z]</code></td>
+<td>Teleport to the cursor/aim hit or supplied ground location, with pawn-height adjustment.</td>
+</tr>
+<tr>
+<td><code>Aelichor.KillSelf</code></td>
+<td>Kill the target player.</td>
+</tr>
+<tr>
+<td><code>Aelichor.KillAllEnemies</code></td>
+<td>Kill actors carrying the configured enemy tag.</td>
+</tr>
+<tr>
+<td><code>Aelichor.PauseAI</code></td>
+<td>Pause AI decision/service ticks and active path-following movement immediately, without a provider.</td>
+</tr>
+<tr>
+<td><code>Aelichor.ResumeAI</code></td>
+<td>Restore owned brain tick state and resume the same paused move requests.</td>
+</tr>
+<tr>
+<td><code>Aelichor.SetTimeDilation &lt;factor&gt;</code></td>
+<td>Set global time dilation; existing server limits are 0.01 to 20.</td>
+</tr>
+<tr>
+<td><code>Aelichor.ToggleGamePause</code></td>
+<td>Toggle the configured pause mode through the GamePause provider.</td>
+</tr>
+<tr>
+<td><code>Aelichor.AddLooseGameplayTag &lt;tag&gt;</code></td>
+<td>Add an existing registered gameplay tag to the target player.</td>
+</tr>
+<tr>
+<td><code>Aelichor.RemoveLooseGameplayTag &lt;tag&gt;</code></td>
+<td>Remove a loose gameplay tag from the target player.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="console-commands--attributes-and-inventory">Attributes and inventory</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Aelichor.Attribute.Set &lt;AttributeSetClassPath&gt; &lt;AttributeName&gt; &lt;value&gt;</code></td>
+<td>Set an attribute base value.</td>
+</tr>
+<tr>
+<td><code>Aelichor.Attribute.Add &lt;AttributeSetClassPath&gt; &lt;AttributeName&gt; &lt;delta&gt;</code></td>
+<td>Add to an attribute base value.</td>
+</tr>
+<tr>
+<td><code>Aelichor.Attribute.Reset &lt;AttributeSetClassPath&gt; &lt;AttributeName&gt;</code></td>
+<td>Restore the attribute's class-default base value.</td>
+</tr>
+<tr>
+<td><code>Aelichor.Inventory.Grant &lt;ItemId&gt; [quantity=1]</code></td>
+<td>Grant an item through the target inventory provider.</td>
+</tr>
+<tr>
+<td><code>Aelichor.Inventory.Remove &lt;InstanceId&gt; [quantity=1]</code></td>
+<td>Remove a quantity from an inventory stack. To remove a stack, supply its full quantity.</td>
+</tr>
+<tr>
+<td><code>Aelichor.Inventory.Clear</code></td>
+<td>Clear the target inventory.</td>
+</tr>
+</tbody>
+</table>
+<p>Copy class paths and IDs from <code>Aelichor.List</code>. Inventory commands require a project
+inventory provider, just as the menu does. Existing server limits still apply.
+Health edits execute normal GAS attribute notifications so Lyra's HUD
+updates immediately. Inventory quantities refer to stack counts; partial removal
+preserves the remaining stack and its quickbar slot. Grants still enter inventory
+when all quickbar slots are occupied.</p>
+<pre><code class="language-text">Aelichor.Attribute.Set /Script/LyraGame.LyraHealthSet Health 100
+Aelichor.Attribute.Add /Script/LyraGame.LyraHealthSet Health -25 -Player=1
+</code></pre>
+<h2 id="console-commands--menu-and-help">Menu and help</h2>
+<pre><code class="language-text">Aelichor.Menu
+Aelichor.List [-Player=&lt;id&gt;]
+Aelichor.Help
+</code></pre>
+<p>The stock menu has Attributes, Inventory, and Utilities. Generic providers remain
+internal/public-API extension points. Generic provider console commands and
+built-in run/director controls are absent. <code>Aelichor.ToggleGamePause</code> keeps its
+fixed GamePause action route.</p></section>
+<section class="chapter" id="changelog" aria-label="Changelog"><h1 id="changelog--changelog">Changelog</h1>
+<h2 id="changelog--fab-packaging-verification---2026-11-22">Fab packaging verification - 2026-11-22</h2>
+<ul>
+<li>Added required Blueprint property categories for standalone plugin builds.</li>
+<li>Added explicit runtime includes and initialized build macros before automation-test guards.</li>
+<li>Guarded editor-only property metadata and supplied runtime field-label fallbacks.</li>
+<li>Explicit reflection definitions remain available in non-editor Development games.</li>
+<li>Included Config in the distribution filter and retained disabled-by-default installation.</li>
+<li>Verified BuildPlugin for UE 5.7.4 and 5.8.4, Win64 Editor/Development/Shipping.</li>
+</ul>
+<h2 id="changelog--current-menu-input-update">Current menu input update</h2>
+<ul>
+<li>Opening the toolkit always blocks local movement, look, and gameplay actions using UI-only input and a blocking controller input component.</li>
+<li>Flushes held hardware keys, stops movement/jump input, and releases/cancels abilities with held inputs so automatic fire stops.</li>
+<li>Uses the optional Gameplay.AbilityInputBlocked tag when registered; Lyra clears queued/held ability inputs immediately when this tag is added.</li>
+<li>Restores owned input state on close/disable and preserves independent move/look locks and ability-input tag counts.</li>
+<li>Maintains the lock through input-mode changes and ordinary pawn respawn.</li>
+<li>Removed the optional movement-only setting; the complete gameplay input lock is mandatory while the window is open.</li>
+<li>Ignores repeated menu-key down events so holding the toggle key does not repeatedly reopen/close the window.</li>
+</ul>
+<h2 id="changelog--current-ai-pause-update">Current AI pause update</h2>
+<ul>
+<li>PauseAI suspends brain/service ticking and pauses active path-following moves immediately.</li>
+<li>ResumeAI restores original tick settings and resumes only the move requests/logic paused by the toolkit.</li>
+<li>Task callbacks cannot re-enable brain ticking during the cheat pause.</li>
+<li>New AI is included while paused, and disabling the toolkit restores owned pause state.</li>
+<li>No project provider, Blueprint adapter, or behavior-tree asset change is required.</li>
+</ul>
+<h2 id="changelog--current-scope-update">Current scope update</h2>
+<ul>
+<li>Removed the Run / Providers menu page and all built-in run/director commands,
+settings, resolver hooks, and sample Elimination director integration.</li>
+<li>Removed refill-vitals, cooldown-reset, and pickup-cleanup cheats, including
+console registration, server handlers, and their configuration properties.</li>
+<li>Moved the pause menu action to Utilities.</li>
+<li>Removed Force Respawn, its console command/server handler, and the dedicated respawn integration interface.</li>
+<li>Removed generic Provider.Set and Provider.Action console commands and their parsers.</li>
+<li>Retained the generic provider interfaces/public API and the dedicated ToggleGamePause command.</li>
+<li>Updated regression tests for the 19 remaining commands and raw-RPC rejection
+of removed operations.</li>
+</ul>
+<h2 id="changelog--100">1.0.0</h2>
+<p>Marketplace-ready release candidate.</p>
+<h3 id="changelog--added">Added</h3>
+<ul>
+<li>Native runtime cheat menu and configurable hotkeys.</li>
+<li>Server-authoritative owner-only command bridge.</li>
+<li>GAS attribute inspection and modification.</li>
+<li>Inventory and generic provider interfaces.</li>
+<li>Reflection provider component.</li>
+<li>Blueprint library for menu lifecycle and provider registration.</li>
+<li>Player, AI, enemy-tag, tag, teleport, and simulation utilities.</li>
+<li>Authoritative game-pause and network-friendly time-dilation pause modes.</li>
+<li>Secure marketplace defaults.</li>
+<li>Customer documentation, API reference, icon, listing draft, seller validation, packaging automation, and release test plan.</li>
+</ul>
+<h3 id="changelog--changed">Changed</h3>
+<ul>
+<li>Product metadata is project-neutral and categorized as a Tools plugin.</li>
+<li>Plugin is no longer enabled by default when installed.</li>
+<li>Remote-client access is disabled by default.</li>
+<li>Project-specific actor-tag conventions moved out of the distributable plugin defaults.</li>
+<li>Runtime module dependencies were reduced and corrected for public-header use.</li>
+<li>Seller-only Python packaging tools live outside the customer plugin.</li>
+<li>The descriptor and empty Content mount follow Fab's code-plugin package structure without adding runtime assets.</li>
+</ul>
+<h3 id="changelog--security">Security</h3>
+<ul>
+<li>Shipping builds do not create cheat subsystems.</li>
+<li>Remote bridges are only created when remote-client access is enabled.</li>
+<li>World-wide remote commands require a separate permission.</li>
+</ul></section>
+<section class="chapter" id="verification-console-gameplay" aria-label="Console gameplay"><aside class="note">Release reference: Lyra project changes, test fixtures, seller tools, and evidence paths refer to the publisher’s test project and are not included in the code-only plugin. Read each report’s stated scope.</aside><h1 id="verification-console-gameplay--console-command-gameplay-verification">Console command gameplay verification</h1>
+<p>Verified November 19, 2026 (America/Chicago), Unreal Engine 5.8.4, Win64
+Development Editor, in a rendered Expanse Elimination game.</p>
+<p>The toolkit now contains three pages: <strong>Attributes</strong>, <strong>Inventory</strong>, and
+<strong>Utilities</strong>, and registers <strong>19 console command names</strong>. The Run page,
+built-in run/director controls and sample Elimination director, refill-vitals,
+cooldown-reset, pickup-cleanup, and forced-respawn cheats have been removed. Generic provider console commands are removed; the public integration API remains.
+Pause is available on Utilities and its existing hotkey.</p>
+<h2 id="verification-console-gameplay--results">Results</h2>
+<p>The rendered suite passed <strong>4/4 tests</strong>, with zero test errors or warnings:</p>
+<ul>
+<li><code>Aelichor.Cheats.Console.Coverage</code>: exactly 19 unique registered cheat commands
+and absence of retired registrations, including forced respawn and both generic provider commands.</li>
+<li><code>Aelichor.Cheats.Console.Validation</code>: numeric, quantity, location and target
+parsing, invalid inputs, and the dedicated fixed pause route.</li>
+<li><code>Lyra.Cheats.Console.InGame</code>: real health edits and HUD notifications, GAS
+immunity, tags, inventory stack quantities/removal, collision-checked teleport,
+pause/time controls, real AI brains, tagged enemy death, invalid targets,
+KillSelf and normal automatic respawn, no RunDirector registration, and raw-RPC rejection of removed
+utility operations.</li>
+<li><code>Lyra.Cheats.Console.MaxHealth</code>: authoritative base/current values, snapshots,
+the actual displayed material and HP number, clamping, direct Health edits,
+and normal automatic respawn with a raised maximum.</li>
+</ul>
+<p>Prior UI testing confirmed the three-page layout and the Utilities pause button.
+Force Respawn has now been removed from the Slate Utilities page, console
+registration, server handler, and Lyra integration. The current tests reject
+its raw bridge request and wait for normal Elimination automatic respawn.</p>
+<p>Evidence: <code>Saved/Automation/AelichorAIPause/2026-11-19/Standalone/index.json</code>,
+<code>Standalone.log</code>. The earlier menu layout/pause UI check is preserved under
+<code>Saved/Automation/AelichorToolkitScope/2026-11-19/ManualUI/</code>.</p>
+<h2 id="verification-console-gameplay--reproduce">Reproduce</h2>
+<p>Build <code>LyraEditor Win64 Development</code>, then launch a disposable game with:</p>
+<pre><code class="language-text">/ShooterMaps/Maps/L_Expanse?Experience=B_ShooterGame_Elimination
+-game -windowed -ResX=1280 -ResY=720
+-ExecCmds=&quot;t.IdleWhenNotForeground 0,Automation RunTests Cheats.Console&quot;
+-TestExit=&quot;Automation Test Queue Empty&quot;
+</code></pre>
+<p>Tests mutate the disposable game's inventory, health, AI, and player lifecycle.
+See <a href="#verification-multiplayer-console">Multiplayer Console Verification</a>
+for the two-process matrix.</p></section>
+<section class="chapter" id="verification-multiplayer-console" aria-label="Multiplayer console"><aside class="note">Release reference: Lyra project changes, test fixtures, seller tools, and evidence paths refer to the publisher’s test project and are not included in the code-only plugin. Read each report’s stated scope.</aside><h1 id="verification-multiplayer-console--multiplayer-console-verification">Multiplayer console verification</h1>
+<p>Verified November 19, 2026 (America/Chicago), Unreal Engine 5.8.4, Win64
+Development Editor, in Expanse Elimination. A real listen server and separate
+remote client connected over loopback UDP port 7797.</p>
+<h2 id="verification-multiplayer-console--result">Result</h2>
+<p>The current matrix passed <strong>319/319 checks</strong>, with zero failures or coordinator
+errors. All <strong>19 remaining command names succeeded from both host and client</strong>
+with the required permissions enabled. This matrix uses <code>-game -NullRHI</code> for real
+gameplay/network state. The rendered standalone suite also checks the owner HUD. Earlier rendered
+MaxHealth and manual menu evidence is preserved under AelichorToolkitScope.</p>
+<p>The Force Respawn button, <code>Aelichor.Respawn</code>, server operation, optional respawn
+interface, and dedicated Lyra implementation have been removed. The game retains
+its normal death and automatic respawn behavior.</p>
+<h2 id="verification-multiplayer-console--coverage">Coverage</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Assertions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Help and menu</td>
+<td>Exactly 19 commands, retired families absent, independent menu open/close.</td>
+</tr>
+<tr>
+<td>Snapshots and targets</td>
+<td>Owner RPC snapshots, requester default despite menu selection, permitted cross-player edits, no foreign bridges.</td>
+</tr>
+<tr>
+<td>Player state</td>
+<td>God-mode and damageable state, health Set/Add/Reset, loose tags on authority and observers.</td>
+</tr>
+<tr>
+<td>Inventory</td>
+<td>Grant three items, owner replication, partial/full removal, clear, full class paths.</td>
+</tr>
+<tr>
+<td>Movement and lifecycle</td>
+<td>Teleport to a real level player start, death replication and ordinary automatic respawn without a force-respawn command or adapter.</td>
+</tr>
+<tr>
+<td>World controls</td>
+<td>Immediate AI brain/service/path pause and state-preserving resume, tagged enemy death on both machines, time dilation and previous-speed restoration, near-zero and native pause.</td>
+</tr>
+<tr>
+<td>Dedicated pause</td>
+<td>Fixed GamePause route without generic provider console registration; host/client pause and resume in both pause modes; permission checks.</td>
+</tr>
+<tr>
+<td>Removals</td>
+<td>No RunDirector installed, no retired commands in help, removed-utility (including Respawn) and missing-provider raw RPCs rejected on host/client.</td>
+</tr>
+<tr>
+<td>Permissions</td>
+<td>Denied-by-default access, client flags cannot grant access, self-only access, cross-target/global denial, forged RPCs, independent permissions, live revocation.</td>
+</tr>
+</tbody>
+</table>
+<p>The opt-in fixture starts Lyra's ordinary playing phase and tags a real bot.
+It installs no run director or custom provider and saves no map or settings. Enemy actor tags
+are authority-local; tests follow replicated PlayerState identity and death state
+on the client.</p>
+<h2 id="verification-multiplayer-console--evidence-and-reproduction">Evidence and reproduction</h2>
+<p>Evidence: <code>Saved/Automation/AelichorAIPause/2026-11-19/Multiplayer/</code> contains
+<code>summary.json</code>, <code>transcript.jsonl</code>, <code>Server.log</code>, and <code>Client.log</code>.</p>
+<p>Build <code>LyraEditor Win64 Development</code>, then run from the project root:</p>
+<pre><code class="language-powershell">python Source/LyraGame/Tests/Multiplayer/run_multiplayer.py --all --output Saved/Automation/Toolkit-NewRun
+</code></pre>
+<p>Use a fresh output directory. The runner discovers the parent <code>.uproject</code>;
+<code>--project</code> and <code>--engine</code> override paths. Omit <code>--all</code> for a short smoke test.
+Only its own processes are launched/closed; failed checks produce a nonzero exit.</p>
+<p>The development test subsystem requires explicit harness/report CLI flags and
+is inactive in Shipping. Cheats use the normal console/menu and authoritative
+bridge; file IPC coordinates testing only. Dedicated servers, WAN latency/loss,
+and Shipping packaging were not tested.</p>
+<p>The additional rendered movement/firing test is documented in
+<a href="#verification-ai-pause">AI Pause Verification</a>. It verifies active path
+requests, real weapon ammunition, tick-enable callback resistance, repeated
+pause/resume, independently owned pauses, and toolkit-disable cleanup without
+a project provider.</p></section>
+<section class="chapter" id="verification-max-health" aria-label="MaxHealth and HUD"><aside class="note">Release reference: Lyra project changes, test fixtures, seller tools, and evidence paths refer to the publisher’s test project and are not included in the code-only plugin. Read each report’s stated scope.</aside><h1 id="verification-max-health--maxhealth-attributes-and-hud-verification">MaxHealth Attributes and HUD verification</h1>
+<p>Verified November 19, 2026 (America/Chicago), Unreal Engine 5.8.4,
+Win64 Development Editor, in Expanse Elimination with D3D12 rendering enabled.</p>
+<h2 id="verification-max-health--behavior">Behavior</h2>
+<p>In the Toolkit's Attributes tab, edit <strong>Max Health</strong> and click <strong>Set</strong> or <strong>Add</strong>.
+The <strong>Base</strong> column is the authoritative runtime base value. <strong>Current</strong> includes
+active gameplay effects, and <strong>Default</strong> remains the class-default reset value
+(100 for Lyra's health set). A tooltip now explains these fields. Editable numbers
+do not contain thousands separators, so a value such as 1000 can be submitted again.</p>
+<p>Increasing MaxHealth preserves current HP. With Health 100 and MaxHealth 200,
+the bar is half full and the number is 100. Set the Health base value in Attributes to fill
+health to the new maximum. Decreasing MaxHealth clamps HP to the new cap; Lyra
+clamps the minimum MaxHealth to 1. Command results now report the actual applied
+base/current values after clamping.</p>
+<h2 id="verification-max-health--implementation">Implementation</h2>
+<ul>
+<li><code>Content/UI/Hud/W_Healthbar.uasset</code>: both animated fill calculations divide by
+the live MaxHealth instead of 100. Initialization reads live normalized health
+and actual HP, including after pawn replacement. A validity guard defers visual
+initialization when Construct runs before a health component exists.</li>
+<li><code>Source/LyraGame/Character/LyraHealthComponent.cpp</code>: initial max-health events
+contain MaxHealth, and max-only edits notify existing health HUD listeners.</li>
+<li><code>Plugins/AelichorCheatToolkit/Source/AelichorCheatToolkit/Private/UI/CheatMenuWidget.cpp</code>:
+ungrouped numeric input and field explanation.</li>
+<li><code>Plugins/AelichorCheatToolkit/Source/AelichorCheatToolkit/Private/CheatBridge.cpp</code>:
+results report actual applied attribute values.</li>
+</ul>
+<p>The existing authoritative GAS mutation and permission validation remain in use.
+No temporary gameplay provider or editor repair utility is required at runtime.</p>
+<h2 id="verification-max-health--validation">Validation</h2>
+<p>The final rendered standalone console suite passed <strong>4/4 tests</strong>. Its new
+<code>Lyra.Cheats.Console.MaxHealth</code> test sends the same commands as the menu buttons,
+then checks GAS base/current values, the authoritative Attributes snapshot, the
+material actually displayed by the health-bar image, and the numeric HP target.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th align="right">MaxHealth</th>
+<th align="right">HP</th>
+<th align="right">Fill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Set maximum 200</td>
+<td align="right">200</td>
+<td align="right">100</td>
+<td align="right">0.5</td>
+</tr>
+<tr>
+<td>Add 300</td>
+<td align="right">500</td>
+<td align="right">100</td>
+<td align="right">0.2</td>
+</tr>
+<tr>
+<td>Set health 200</td>
+<td align="right">500</td>
+<td align="right">200</td>
+<td align="right">0.4</td>
+</tr>
+<tr>
+<td>Set maximum 1000</td>
+<td align="right">1000</td>
+<td align="right">200</td>
+<td align="right">0.2</td>
+</tr>
+<tr>
+<td>Lower maximum to 50</td>
+<td align="right">50</td>
+<td align="right">50</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>Set maximum 0 (clamped)</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>Reset maximum</td>
+<td align="right">100</td>
+<td align="right">1</td>
+<td align="right">0.01</td>
+</tr>
+<tr>
+<td>Set Health to 100</td>
+<td align="right">100</td>
+<td align="right">100</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>Set maximum 200</td>
+<td align="right">200</td>
+<td align="right">100</td>
+<td align="right">0.5</td>
+</tr>
+<tr>
+<td>Set Health to 200</td>
+<td align="right">200</td>
+<td align="right">200</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>Normal automatic respawn with raised maximum</td>
+<td align="right">200</td>
+<td align="right">200</td>
+<td align="right">1</td>
+</tr>
+</tbody>
+</table>
+<p>An earlier separate rendered listen server and remote client passed <strong>79/79 checks</strong> over
+loopback UDP port 7797. Both players edited their own attributes through
+<code>UCheatLocalPlayerSubsystem::SendCommand</code>, matching the menu buttons. Checks verify
+the actual RPC result, base/max/HP on both machines, the owner's real HUD fill and
+HP number, and absence of Blueprint runtime warnings at startup and during edits.
+Remote access was enabled in memory for the disposable test; other-player/global
+permissions stayed disabled. No persistent settings were changed by the runner.</p>
+<p>Direct UI verification used the actual Attributes text box and Set button:
+200 produced Base/Current 200 and a half-full bar at 100 HP; 1000 produced
+Base/Current 1000 and a tenth-full bar. Clicking Set again preserved 1000.</p>
+<p>The current standalone evidence, including normal automatic respawn with a
+raised maximum, is in <code>Saved/Automation/AelichorRespawnRemoval/2026-11-19/</code>:</p>
+<ul>
+<li><code>Standalone/index.json</code> and <code>Standalone.log</code>.
+The earlier 79-check rendered network pass remains in
+<code>Saved/Automation/AelichorToolkitScope/2026-11-19/MaxHealth/</code>.
+The original direct Attributes UI check is preserved in
+<code>Saved/Automation/AelichorMaxHealth/2026-11-19/Manual/</code>: Base/Current 200, HP 100,
+displayed fill 0.5. This scope update preserves that health-bar fix.</li>
+</ul>
+<p>The broader 19-command multiplayer matrix is documented separately in
+<code>10_MultiplayerConsoleVerification.md</code>; this pass focuses on MaxHealth and HUD
+replication. The refill utility has been removed; tests now use direct attribute
+edits to set Health to its maximum. Dedicated servers, WAN latency/loss, and Shipping packaging were
+not tested in this pass.</p>
+<h2 id="verification-max-health--reproduce">Reproduce</h2>
+<p>Build <code>LyraEditor Win64 Development</code> first. In a disposable rendered standalone
+Expanse Elimination game, use:</p>
+<pre><code class="language-text">-ExecCmds=&quot;t.IdleWhenNotForeground 0,Automation RunTests Cheats.Console&quot;
+-TestExit=&quot;Automation Test Queue Empty&quot;
+</code></pre>
+<p>With Python 3 available, run the focused rendered multiplayer checks from the
+project root, supplying a fresh output directory:</p>
+<pre><code class="language-powershell">python Source/LyraGame/Tests/Multiplayer/run_max_health_network.py Saved/Automation/MaxHealth-NewRun
+</code></pre>
+<p>The runner uses the neighboring <code>run_multiplayer.py</code> coordinator and matching
+installed Unreal Editor. The opt-in development test subsystem observes real
+gameplay; it is inactive without its explicit harness/report launch flags.</p></section>
+<section class="chapter" id="verification-ai-pause" aria-label="AI pause"><aside class="note">Release reference: Lyra project changes, test fixtures, seller tools, and evidence paths refer to the publisher’s test project and are not included in the code-only plugin. Read each report’s stated scope.</aside><h1 id="verification-ai-pause--provider-free-ai-pause-verification">Provider-free AI pause verification</h1>
+<p>Verified November 19, 2026 (America/Chicago), Unreal Engine 5.8.4, Win64
+Development Editor, in Expanse Elimination.</p>
+<h2 id="verification-ai-pause--cause">Cause</h2>
+<p>The old utility called <code>UBrainComponent::PauseLogic</code> only. In Unreal's behavior
+tree implementation this pauses decision updates and blackboard notifications,
+but active auxiliary services can still tick. Lyra's <code>BTS_Shoot</code> service sends
+<code>InputTag.Weapon.Fire</code> from its tick. Active navigation is handled independently
+by the path-following component, so a previously requested move also continued.</p>
+<h2 id="verification-ai-pause--change">Change</h2>
+<p>The built-in utilities now use an internal authority-side world subsystem,
+<code>UCheatAIPauseSubsystem</code>. It implements no provider interface and requires no
+project registration, adapter, behavior-tree edits, or Blueprint changes.</p>
+<p>PauseAI saves each brain's original tick flags and logic-pause ownership, pauses
+logic, and holds brain ticking disabled. It temporarily holds tick eligibility
+disabled too, because behavior-tree callbacks can otherwise call ScheduleNextTick
+and re-enable component ticking. Active path requests are paused with velocity
+reset, retaining their IDs. Pawn movement changes force a network update.</p>
+<p>ResumeAI restores the original tick flags and only the logic pause owned by the
+toolkit. It resumes a saved move only if its request ID is still current and its
+status remains paused. It preserves independent pauses and avoids restarting
+stopped/dead trees. Repeating PauseAI does not overwrite the saved original state.
+The subsystem includes new AI while paused and restores owned state if the
+toolkit is disabled during gameplay.</p>
+<h2 id="verification-ai-pause--verification">Verification</h2>
+<p>Final results: <strong>76/76 focused rendered checks</strong>, <strong>319/319 multiplayer matrix
+checks</strong>, and <strong>4/4 standalone console tests</strong> passed.</p>
+<p>The focused rendered test uses a real equipped Lyra bot, a genuine navigation
+request, and an opt-in transient behavior tree with a firing service that sends
+the same gameplay event as Lyra's shooting service. It verifies actual magazine
+ammo consumption before/after pause in addition to service ticks. No provider or
+map asset is installed. The test session and its transient tree are disposable.</p>
+<p>Checks cover server- and client-issued commands, immediate brain/tick/path/velocity
+state, a two-second hold with no server/client positional drift or further fire
+events/ammo consumption, tick-enable callback resistance, repeated pause/resume,
+the same move request resuming, firing/movement returning, independent-pause
+ownership, and restoration after toolkit disable/re-enable.</p>
+<p>See <code>Saved/Automation/AelichorAIPause/2026-11-19/</code> for the final summaries,
+request/response transcripts and game logs. The console command count remains 19.</p>
+<h2 id="verification-ai-pause--reproduce">Reproduce</h2>
+<p>Build LyraEditor Win64 Development and run from the project root with a fresh
+output directory:</p>
+<pre><code class="language-powershell">python Source/LyraGame/Tests/Multiplayer/run_ai_pause_network.py Saved/Automation/AIPause-NewRun
+</code></pre>
+<p>The focused runner opens rendered listen-server/client processes on loopback UDP
+port 7798 and closes its own processes when finished. The normal 19-command
+multiplayer matrix uses port 7797. Test fixtures require explicit development
+harness flags and are inactive in normal gameplay and Shipping.</p>
+<h2 id="verification-ai-pause--scope">Scope</h2>
+<p>This pauses brain-driven decisions/services and path-following movement while
+the rest of the world continues. Already emitted projectiles/effects remain in
+the world. Attacks driven entirely by independent timers, physics, ability tasks,
+or custom systems outside the AI brain require those systems' own pause or
+cancellation handling. The verified Lyra service-driven weapon fire needs no
+provider. Dedicated servers, WAN latency/loss, and Shipping packaging were not
+tested in this pass.</p></section>
+<section class="chapter" id="verification-menu-input" aria-label="Menu input lock"><aside class="note">Release reference: Lyra project changes, test fixtures, seller tools, and evidence paths refer to the publisher’s test project and are not included in the code-only plugin. Read each report’s stated scope.</aside><h1 id="verification-menu-input--toolkit-gameplay-input-lock-verification">Toolkit gameplay input lock verification</h1>
+<p>Verified November 19, 2026 (America/Chicago), Unreal Engine 5.8.4, Win64
+Development Editor, in Expanse Elimination.</p>
+<h2 id="verification-menu-input--behavior">Behavior</h2>
+<p>Opening the toolkit always blocks local gameplay movement, camera look, and
+actions. UI-only viewport input keeps the menu interactive, while a highest
+priority blocking input component prevents unhandled UI inputs reaching
+gameplay bindings, including Enhanced Input. The former optional
+<code>bBlockMovementWhileOpen</code> setting has been removed.</p>
+<p>Opening flushes pressed hardware keys, consumes pending movement input, stops
+current movement/jump input, and releases/cancels GAS abilities whose input is
+held. Passive death/auto-respawn abilities keep running. If the project defines
+<code>Gameplay.AbilityInputBlocked</code>, the toolkit adds one local loose-tag count for
+the duration of the lock. Lyra now clears its queued/held ability handles
+synchronously when that tag is added, including when input processing is paused.
+The plugin has no Lyra dependency and needs no provider for its input lock.</p>
+<p>The lock follows controller/pawn/ASC changes, reasserts movement/look guards
+after Unreal resets them on respawn, and restores its UI-only mode if another
+UI changes it. Close/disable/deinitialization flush input again, remove the
+blocking component and owned tag count, and restore cursor and viewport state.
+Existing independent movement/look locks and ability-input blocks are preserved.
+Menu-key repeats do not repeatedly toggle the window.</p>
+<p>This blocks the local player's controls while the rest of the world continues;
+it does not grant immunity or pause other players, physics, or existing effects.
+Toolkit buttons still execute their intended authoritative cheat operations.</p>
+<h2 id="verification-menu-input--results">Results</h2>
+<ul>
+<li>Build: LyraEditor Win64 Development succeeded.</li>
+<li><strong>131/131 focused rendered multiplayer checks</strong> (93 input checks plus 38
+lifecycle checks) passed on separate listen-server and remote-client processes.</li>
+<li><strong>319/319 existing 19-command multiplayer and permission checks</strong> passed.</li>
+<li><strong>4/4 standalone console/MaxHealth automation tests</strong> passed without warnings.</li>
+<li>Manual rendered UI verification passed: hotkey opening/closing, text entry,
+MaxHealth Set button with base/current and HUD refresh, Escape, and Close.</li>
+</ul>
+<p>Focused checks prove real held movement and weapon fire before opening, zero
+velocity and no ammo consumption while open, blocked fresh movement/jump/crouch/
+reload/fire and camera/gamepad axes through viewport and controller routes, and
+normal movement/fire after close. They also check repeated open/close cycles,
+independent input-lock/tag ownership, another UI changing input mode, toolkit
+disable/re-enable, and ordinary death/auto-respawn with the menu still open.
+The respawn test caught Unreal resetting controller ignore-input counters; the
+final implementation reapplies a lost guard without accumulating per-frame counts.</p>
+<p>Reports, request/response transcripts and game logs are under
+<code>Saved/Automation/AelichorMenuInput/2026-11-19/</code>. Final automated results are in
+<code>Rendered-Final</code>, <code>Multiplayer-Final</code>, and <code>Standalone-Final</code>; earlier directories
+retain development-test evidence. The console command count remains 19.</p>
+<h2 id="verification-menu-input--reproduce">Reproduce</h2>
+<p>After building LyraEditor Win64 Development, run from the project root with a
+fresh output directory:</p>
+<pre><code class="language-powershell">python Source/LyraGame/Tests/Multiplayer/run_menu_input_network.py Saved/Automation/MenuInput-NewRun --lifecycle
+</code></pre>
+<p>The focused runner uses rendered games on loopback UDP port 7799 and closes its
+own processes when finished. Optional <code>--hold</code> keeps them open for manual UI
+verification until <code>release.txt</code> is created in the report directory. The native
+fixtures require explicit development harness flags and are inactive in normal
+gameplay and Shipping. Dedicated servers, split-screen, WAN latency/loss, and
+Shipping packaging were not tested in this pass.</p></section>
+<section class="chapter" id="verification-packaging" aria-label="Packaging compatibility"><aside class="note">Release reference: Lyra project changes, test fixtures, seller tools, and evidence paths refer to the publisher’s test project and are not included in the code-only plugin. Read each report’s stated scope.</aside><h1 id="verification-packaging--fab-packaging-verification">Fab packaging verification</h1>
+<p>BuildPlugin passed on 2026-11-22 for UE 5.7.4 and UE 5.8.4, Win64, in Development Editor, Development game, and Shipping game configurations. The code is the same in both branches.</p>
+<p>The release process installs each engine-specific compiled archive in a clean verification project and exercises command coverage/parsing, menu input state, pause/time restoration, god mode, snapshot requests, and explicit reflection definitions. Detailed results accompany the release bundle.</p>
+<p>Earlier Lyra-specific gameplay and multiplayer verification was performed on UE 5.8.4, as documented in the retained verification reports. Dedicated servers, WAN conditions, split-screen and Shipping runtime behavior are outside this packaging smoke pass. Shipping compilation is included.</p>
+<p>Metadata-based reflection auto-discovery is editor-only. Packaged Development games use explicit ExposedProperties/ExposedActions. The Fab source archive omits generated Binaries/Intermediate; the companion BuildPlugin archive retains the engine-specific build products.</p></section>
+<section class="chapter" id="publisher-packaging" aria-label="Publisher packaging guide"><aside class="note">Release reference: Lyra project changes, test fixtures, seller tools, and evidence paths refer to the publisher’s test project and are not included in the code-only plugin. Read each report’s stated scope.</aside><h1 id="publisher-packaging--publisher-packaging-guide">Publisher packaging guide</h1>
+<p>This release has separate packages for Unreal Engine 5.7 and 5.8, verified with patch versions 5.7.4 and 5.8.4 on Windows 64-bit.</p>
+<h2 id="publisher-packaging--build">Build</h2>
+<p>Run the installed engine AutomationTool for each branch:</p>
+<pre><code class="language-powershell">&amp; &quot;C:/Program Files/Epic Games/UE_5.8/Engine/Build/BatchFiles/RunUAT.bat&quot; BuildPlugin -Plugin=&quot;&lt;source&gt;/AelichorCheatToolkit.uplugin&quot; -Package=&quot;&lt;empty-output&gt;&quot; -HostPlatforms=Win64 -TargetPlatforms=Win64 -Rocket
+</code></pre>
+<p>Repeat with the matching 5.7 engine installation. BuildPlugin compiles Development Editor, Development game and Shipping game. Use a fresh, dedicated output path: AutomationTool clears it.</p>
+<h2 id="publisher-packaging--archives">Archives</h2>
+<p>The Fab upload ZIP contains a single AelichorCheatToolkit folder with .uplugin, Source, Config, Resources, documentation and notices. The code-only plugin has no Content directory. Fab builds source code plugins for selected engine versions. The matching BuildPlugin ZIP retains generated build products for clean-project installation checks and local use.</p>
+<p>Config must be included by FilterPlugin.ini. Preserve the source descriptor disabled-by-default setting and restrict release target platforms to those verified (Win64). Each entry in <code>Modules</code> must declare <code>&quot;PlatformAllowList&quot;: [&quot;Win64&quot;]</code>; the top-level <code>SupportedTargetPlatforms</code> field does not replace this module setting. Do not distribute the Lyra test project, project-specific adapters, seller tooling, or original project build outputs.</p>
+<p>See 14_PackagingVerification.md and the external release reports for exact checks and limits.</p>
+<p>Epic guidance: <a href="https://dev.epicgames.com/documentation/en-us/fab/asset-file-format-and-structure-requirements-in-fab">https://dev.epicgames.com/documentation/en-us/fab/asset-file-format-and-structure-requirements-in-fab</a></p></section>
+<section class="chapter" id="publisher-release-test-plan" aria-label="Release test plan"><aside class="note">Release reference: Lyra project changes, test fixtures, seller tools, and evidence paths refer to the publisher’s test project and are not included in the code-only plugin. Read each report’s stated scope.</aside><h1 id="publisher-release-test-plan--release-test-plan">Release Test Plan</h1>
+<p>Record the engine version, platform, configuration, commit, package hash, tester, and result for every row.</p>
+<h2 id="publisher-release-test-plan--static-validation">Static validation</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> <code>python Fab/AelichorDeveloperCheatToolkit/Build/ValidatePlugin.py Plugins/AelichorCheatToolkit</code> passes in the seller source checkout.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Descriptor is stable, Installed, non-beta, and disabled by default.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Descriptor sets <code>CanContainContent</code> to <code>false</code>, and no <code>Content</code> directory or runtime content assets are present.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Every entry in <code>Modules</code> has <code>&quot;PlatformAllowList&quot;: [&quot;Win64&quot;]</code>, matching <code>SupportedTargetPlatforms</code> and the advertised platform.</li>
+<li class="task-list-item"><input type="checkbox" disabled> No AelichorGame, LyraGame, SPGx, or SPx source dependency exists inside the plugin.</li>
+<li class="task-list-item"><input type="checkbox" disabled> No seller/build Python script exists inside the customer plugin.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Documentation, changelog, notices, and 128 x 128 icon are present.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Remote-client access is disabled in plugin defaults.</li>
+<li class="task-list-item"><input type="checkbox" disabled> No Saved, Intermediate, Binaries, DerivedDataCache, or unrelated artifacts exist in the source package.</li>
+</ul>
+<h2 id="publisher-release-test-plan--build-matrix">Build matrix</h2>
+<p>For every advertised engine/platform pair:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Development Editor compiles.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Development game compiles.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Shipping game compiles.</li>
+<li class="task-list-item"><input type="checkbox" disabled> <code>RunUAT BuildPlugin -Rocket</code> succeeds.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Final ZIP installs into a new blank project.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Manifest SHA-256 matches the uploaded archive.</li>
+</ul>
+<h2 id="publisher-release-test-plan--editor-and-standalone">Editor and standalone</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Plugin appears under Tools and can be enabled/disabled.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Project Settings page is readable and searchable.</li>
+<li class="task-list-item"><input type="checkbox" disabled> K opens and closes the menu.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Escape closes the menu.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Blueprint library opens, closes, toggles, and queries the menu.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Cursor, movement, and look state restore after closing.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Held movement and automatic fire stop when opening the toolkit.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Movement, look, jump, crouch, reload, and fire inputs cannot reach gameplay while open; text fields and menu buttons still work.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Repeated open/close preserves independent input locks and ability-input tag counts.</li>
+<li class="task-list-item"><input type="checkbox" disabled> The input lock remains active after respawn or another UI changes the input mode.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Disabling the toolkit while open releases the owned input state.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Pause hotkey pauses and resumes in both pause modes.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Disabling the pause hotkey leaves the menu action available.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Empty Attributes and Inventory states do not warn or crash.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Time dilation restores a pre-existing non-1.0 value when configured.</li>
+<li class="task-list-item"><input type="checkbox" disabled> PIE stop restores any pause state owned by the plugin.</li>
+</ul>
+<h2 id="publisher-release-test-plan--gameplay-ability-system">Gameplay Ability System</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Project without an ASC displays no attributes and remains functional.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Project with PlayerState-owned ASC discovers attributes.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Project with pawn-owned ASC discovers attributes.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Set, add, and reset base values work on the authority.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Clamp settings are respected.</li>
+<li class="task-list-item"><input type="checkbox" disabled> God mode applies the configured immunity tag and damageable state correctly.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Configured tags work and replicate as expected.</li>
+</ul>
+<h2 id="publisher-release-test-plan--providers">Providers</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Reflection provider exposes bool, integer, float, string, name, vector, enum, and read-only fields.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Nested property paths resolve.</li>
+<li class="task-list-item"><input type="checkbox" disabled> No-argument actions execute.</li>
+<li class="task-list-item"><input type="checkbox" disabled> FVector actions receive the traced location.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Blueprint registration and unregistration work.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Duplicate/invalid providers do not crash the registry.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Provider errors are reported through the command result and Output Log.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Project provider integrations respect server permissions.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Menu contains only Attributes, Inventory, and Utilities.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Run commands, refill, cooldown reset, pickup cleanup, forced respawn, and generic provider console commands are unregistered.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Moving and firing AI stop immediately, including behavior-tree services.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Resume retains the same path request and restores tick settings.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Repeated pause/resume and task tick-enable callbacks do not break the pause.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Independent pauses remain owned by their original system; toolkit disable restores owned state.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Normal project death/automatic respawn works without a force-respawn handler.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Dedicated ToggleGamePause works without generic provider console commands.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Removed utilities reject raw bridge RPC requests.</li>
+</ul>
+<h2 id="publisher-release-test-plan--inventory-adapter-sample">Inventory adapter sample</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Inventory snapshot populates.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Catalog grants use approved identifiers.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Grant quantity clamps.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Remove-one and remove-stack semantics match the adapter.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Clear uses project-safe removal/equipment cleanup.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Invalid identifiers are rejected without arbitrary loading.</li>
+</ul>
+<h2 id="publisher-release-test-plan--multiplayer">Multiplayer</h2>
+<h3 id="publisher-release-test-plan--default-permissions">Default permissions</h3>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Listen-server host receives a bridge and can use cheats.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Remote client receives no bridge when remote access is disabled.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Dedicated server creates no bridges when remote access is disabled.</li>
+</ul>
+<h3 id="publisher-release-test-plan--remote-self-only">Remote self-only</h3>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Remote client can target itself after access is enabled.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Remote client cannot target another player.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Remote client cannot execute global provider/utilities.</li>
+</ul>
+<h3 id="publisher-release-test-plan--trusted-global-permissions">Trusted global permissions</h3>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Explicitly permitted remote client can execute global actions.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Pause and resume work from a client in Time Dilation mode.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Command logs identify requester, target, operation, result, and message.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Disconnect/reconnect removes stale bridges and creates a new owner bridge.</li>
+</ul>
+<h2 id="publisher-release-test-plan--shipping">Shipping</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Menu hotkey does nothing.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Pause hotkey does nothing.</li>
+<li class="task-list-item"><input type="checkbox" disabled> No cheat bridge actors spawn.</li>
+<li class="task-list-item"><input type="checkbox" disabled> No provider or local cheat subsystem performs mutations.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Packaged game contains no customer documentation that exposes private project information.</li>
+</ul>
+<h2 id="publisher-release-test-plan--regression">Regression</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> No host GameMode, controller, PlayerState, pawn, HUD, or UI subclass is required.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Plugin disable/restart returns the project to its original behavior.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Existing project config can override plugin defaults without editing plugin files.</li>
+</ul></section>
+<section class="chapter" id="using-the-toolkit" aria-label="Using the toolkit"><h1 id="using-the-toolkit--using-the-toolkit">Using the toolkit</h1>
+<p>The native Slate menu has three tabs: <strong>Attributes</strong>, <strong>Inventory</strong>, and <strong>Utilities</strong>. Run a non-Shipping PIE, Standalone, or Development game session, then press <strong>K</strong>. Select a permitted target player and request a fresh snapshot when you need to refresh the displayed state.</p>
+<h2 id="using-the-toolkit--menu-and-gameplay-input">Menu and gameplay input</h2>
+<p>While the menu is open, the toolkit blocks the local player's movement, camera look, and gameplay actions. Held movement and input-driven abilities are released when it opens. Text fields and menu buttons stay interactive. Close with <strong>K</strong>, <strong>Escape</strong>, or the menu's Close button to restore the input state owned by the toolkit.</p>
+<p>Opening the menu does not pause the world or grant immunity. Other players, physics, and effects can continue. Use the pause hotkey or the Utilities pause action when you want to suspend the simulation.</p>
+<h2 id="using-the-toolkit--attributes">Attributes</h2>
+<p>The selected player needs an active Gameplay Ability System component and AttributeSets. Each row shows:</p>
+<table>
+<thead>
+<tr>
+<th>Field or action</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current</td>
+<td>The attribute's current value, including active gameplay effects.</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>The authoritative base value that Set and Add modify.</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>The class-default base value used by Reset.</td>
+</tr>
+<tr>
+<td>Set</td>
+<td>Replace the base value with the entered number.</td>
+</tr>
+<tr>
+<td>Add</td>
+<td>Add the entered delta to the base value. Enter a negative number to subtract.</td>
+</tr>
+<tr>
+<td>Reset</td>
+<td>Restore the class-default base value.</td>
+</tr>
+</tbody>
+</table>
+<p>The server applies the configured attribute limits. Your AttributeSet can apply additional clamps. Read the result message and refreshed snapshot to see the actual applied values.</p>
+<p>For example, increasing a maximum-health attribute does not necessarily fill current health. Edit the health attribute separately if that is the state you want to test. Your project's GAS notifications and HUD bindings determine how the result is presented. The <a href="#verification-max-health">MaxHealth verification record</a> describes the publisher's Lyra test fixture and its additional HUD changes.</p>
+<p>An empty Attributes tab is expected in projects without GAS attributes. The other tabs remain available.</p>
+<h2 id="using-the-toolkit--inventory">Inventory</h2>
+<p>Inventory is an integration point for your project's inventory system. Implement <code>ICheatInventoryProvider</code> to supply inventory rows, approved catalog IDs, grants, removals, and clearing.</p>
+<ul>
+<li>Grant an approved item ID and quantity, or choose a provided catalog entry.</li>
+<li>Remove a quantity using an inventory instance ID.</li>
+<li>To remove an entire stack with the console, supply its full current quantity.</li>
+<li>Clear uses the project's provider implementation and should perform the required equipment and inventory cleanup.</li>
+</ul>
+<p>Copy exact item and instance IDs from <code>Aelichor.List</code>. The toolkit does not define your item assets, stacking, equipment, or save semantics. See <a href="#provider-integration">provider integration</a>.</p>
+<h2 id="using-the-toolkit--utilities">Utilities</h2>
+<p>Utilities cover the selected player's god mode, teleportation and death; tagged enemies; AI pause/resume; gameplay tags; global time dilation; and game pause.</p>
+<p>Configure <strong>Enemy Actor Tag</strong> before using the tagged-enemy operation. It uses an actor tag, which is separate from a registered GAS gameplay tag. Loose gameplay-tag commands require a tag already registered in your project.</p>
+<p><strong>Pause AI</strong> suspends brain-driven decisions and services and pauses active path-following movement. <strong>Resume AI</strong> restores state owned by the toolkit. Existing projectiles, physics, independent timers, and custom systems outside the AI brain may continue; see the <a href="#verification-ai-pause--scope">AI pause scope</a>.</p>
+<p><strong>Pause/Break</strong> toggles the configured game-pause behavior without opening the menu. The default uses near-zero time dilation so input and networking continue. The settings also offer Unreal's authoritative game-pause path. See <a href="#settings">settings</a>.</p>
+<h2 id="using-the-toolkit--console-workflow">Console workflow</h2>
+<p>Open Unreal's console with <code>~</code>, then run:</p>
+<pre><code class="language-text">Aelichor.Help
+Aelichor.List
+</code></pre>
+<p>Use the snapshot to find actual attribute class paths, names, player IDs, and inventory IDs before entering mutations. Console player commands target the requester by default, independently of the menu's selected player. Append <code>-Player=&lt;id&gt;</code> to select another permitted player.</p>
+<p>The <a href="#console-commands">console reference</a> lists all 19 registered commands. Generic provider editing uses the public integration API; the stock menu has no provider editor tab or generic provider console commands.</p>
+<h2 id="using-the-toolkit--multiplayer-and-shipping">Multiplayer and Shipping</h2>
+<p>Standalone and the listen-server host work with the release defaults. Remote clients are denied until the server enables them. Cross-player targeting and global commands need their own permissions. Client-local configuration cannot grant server access. Follow <a href="#multiplayer-and-security">multiplayer and security</a> for a controlled test setup.</p>
+<p>The toolkit is disabled in Shipping builds. Use a Development game build for packaged testing.</p></section>
+<section class="chapter" id="settings" aria-label="Settings reference"><h1 id="settings--settings-reference">Settings reference</h1>
+<p>Open <strong>Project Settings &gt; Plugins &gt; AelichorCheatToolkit</strong>. Settings are provided by <code>UCheatDeveloperSettings</code>, using the <code>AelichorCheatToolkit</code> config name.</p>
+<p>The values below are the 1.0.0 release defaults from <code>DefaultAelichorCheatToolkit.ini</code> and <code>CheatDeveloperSettings.h</code>.</p>
+<h2 id="settings--availability-and-permissions">Availability and permissions</h2>
+<table>
+<thead>
+<tr>
+<th>Config property</th>
+<th>Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bEnableCheatMenu</code></td>
+<td><code>True</code></td>
+<td>Master availability switch. Shipping builds remain disabled.</td>
+</tr>
+<tr>
+<td><code>bAllowRemoteClients</code></td>
+<td><code>False</code></td>
+<td>Allow remote clients to receive their owner-only bridge and use permitted self-targeted cheats.</td>
+</tr>
+<tr>
+<td><code>bAllowRemoteClientsToTargetOtherPlayers</code></td>
+<td><code>False</code></td>
+<td>Allow an approved remote client to modify another player.</td>
+</tr>
+<tr>
+<td><code>bAllowRemoteClientsToUseGlobalCommands</code></td>
+<td><code>False</code></td>
+<td>Allow an approved remote client to use world-wide provider, AI, pause, and time commands.</td>
+</tr>
+</tbody>
+</table>
+<p>The server checks these permissions for each request. Global and other-player permissions are independent. A global command with an explicit other-player target needs both. See <a href="#multiplayer-and-security">multiplayer and security</a>.</p>
+<h2 id="settings--input">Input</h2>
+<table>
+<thead>
+<tr>
+<th>Config property</th>
+<th>Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ToggleKey</code></td>
+<td><code>K</code></td>
+<td>Open or close the menu. An invalid key disables this hotkey.</td>
+</tr>
+<tr>
+<td><code>bEnablePauseHotkey</code></td>
+<td><code>True</code></td>
+<td>Enable the dedicated pause key. Disabling it keeps the Utilities pause action available.</td>
+</tr>
+<tr>
+<td><code>PauseToggleKey</code></td>
+<td><code>Pause</code></td>
+<td>Pause/Break toggles the configured pause behavior.</td>
+</tr>
+<tr>
+<td><code>bShowHotkeyNotifications</code></td>
+<td><code>True</code></td>
+<td>Display a short result after the pause hotkey is used.</td>
+</tr>
+</tbody>
+</table>
+<p>The gameplay input lock is mandatory while the menu is open. The old <code>bBlockMovementWhileOpen</code> option is no longer available. See <a href="#using-the-toolkit">using the toolkit</a>.</p>
+<h2 id="settings--pause">Pause</h2>
+<table>
+<thead>
+<tr>
+<th>Config property</th>
+<th>Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PauseMode</code></td>
+<td><code>TimeDilation</code></td>
+<td>Near-zero time dilation. Use <code>GamePause</code> for authoritative Unreal game pause.</td>
+</tr>
+<tr>
+<td><code>PausedTimeDilation</code></td>
+<td><code>0.0001</code></td>
+<td>Requested dilation while paused in TimeDilation mode. The settings UI clamps this to 0.0001–0.1; active world safety limits still apply.</td>
+</tr>
+<tr>
+<td><code>bRestorePreviousTimeDilation</code></td>
+<td><code>True</code></td>
+<td>Restore the dilation active before pausing rather than force 1.0.</td>
+</tr>
+</tbody>
+</table>
+<p>The pause-mode value is separate from <code>Aelichor.SetTimeDilation</code>, whose server command limits are 0.01–20. Validate your project's networking, UI, input, and audio when choosing authoritative game pause.</p>
+<h2 id="settings--limits-and-project-conventions">Limits and project conventions</h2>
+<table>
+<thead>
+<tr>
+<th>Config property</th>
+<th>Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MaxInventoryGrantQuantity</code></td>
+<td><code>9999</code></td>
+<td>Maximum requested inventory grant quantity. The settings UI range is 1–100000.</td>
+</tr>
+<tr>
+<td><code>MinAttributeValue</code></td>
+<td><code>-1000000000.0</code></td>
+<td>Lower toolkit clamp for attribute base-value edits.</td>
+</tr>
+<tr>
+<td><code>MaxAttributeValue</code></td>
+<td><code>1000000000.0</code></td>
+<td>Upper toolkit clamp for attribute base-value edits.</td>
+</tr>
+<tr>
+<td><code>EnemyActorTag</code></td>
+<td><code>None</code></td>
+<td>Optional actor tag used by Kill All Enemies. Configure a project-specific value before using it.</td>
+</tr>
+<tr>
+<td><code>GodModeLooseTag</code></td>
+<td>Unset</td>
+<td>Optional registered gameplay tag used by the GAS god-mode toggle.</td>
+</tr>
+</tbody>
+</table>
+<p>Your AttributeSet and inventory provider remain responsible for their own validation. The generic defaults do not define your project's health, currency, item, or damage rules.</p>
+<h2 id="settings--project-configuration-example">Project configuration example</h2>
+<p>Set project overrides in <code>Config/DefaultAelichorCheatToolkit.ini</code> rather than changing the installed plugin's copy:</p>
+<pre><code class="language-ini">[/Script/AelichorCheatToolkit.CheatDeveloperSettings]
+bEnableCheatMenu=True
+ToggleKey=K
+bEnablePauseHotkey=True
+PauseToggleKey=Pause
+PauseMode=TimeDilation
+bRestorePreviousTimeDilation=True
+bAllowRemoteClients=False
+bAllowRemoteClientsToTargetOtherPlayers=False
+bAllowRemoteClientsToUseGlobalCommands=False
+</code></pre>
+<p>For trusted multiplayer QA, deliberately enable <code>bAllowRemoteClients</code> on the server and add only the target/global permissions required by that test. Settings do not provide an account or role authentication system.</p></section>
+<section class="chapter" id="troubleshooting" aria-label="Troubleshooting"><h1 id="troubleshooting--troubleshooting">Troubleshooting</h1>
+<h2 id="troubleshooting--k-does-not-open-the-menu">K does not open the menu</h2>
+<ol>
+<li>Confirm <strong>AelichorCheatToolkit</strong> is enabled under <strong>Edit &gt; Plugins &gt; Tools</strong>, then restart the editor if needed.</li>
+<li>Use PIE, Standalone, or a Development game. Shipping builds do not create the cheat subsystems or register hotkeys.</li>
+<li>Check <code>bEnableCheatMenu</code> and the configured <code>ToggleKey</code> in Project Settings.</li>
+<li>If you are a remote client, check the server's remote-client permission. The release defaults deny remote access.</li>
+<li>Check the Output Log for the command result. The Blueprint menu entry points are also available through <code>UCheatBlueprintLibrary</code>.</li>
+</ol>
+<p>Start with the <a href="#quick-start">quick start</a> for installation and the first local session.</p>
+<h2 id="troubleshooting--attributes-is-empty">Attributes is empty</h2>
+<p>The selected player needs an active Gameplay Ability System component and AttributeSets. The plugin discovers GAS attributes; it does not create a health or resource system for your project. Confirm the target player and request a refreshed snapshot. Non-GAS projects can use the other tools.</p>
+<p>For a C++ adapter, add the toolkit module dependency described in the <a href="#api-reference--module-dependency-for-c-adapters">API reference</a>.</p>
+<h2 id="troubleshooting--the-displayed-number-differs-from-the-entered-attribute-value">The displayed number differs from the entered attribute value</h2>
+<p><strong>Set</strong> and <strong>Add</strong> modify the base value. <strong>Current</strong> can also include active effects, and <strong>Reset</strong> uses the class-default base value. The toolkit and your AttributeSet can clamp the result. Read the applied base/current values in the result and refreshed snapshot.</p>
+<p>Increasing maximum health does not automatically imply current health should increase. Set Health separately when that is your test goal. Ensure the project HUD listens to the relevant GAS notifications and uses the live maximum. The <a href="#verification-max-health">MaxHealth record</a> documents the publisher's Lyra-specific HUD fixture; those project changes are not bundled with the plugin.</p>
+<h2 id="troubleshooting--inventory-is-empty-or-a-grant-fails">Inventory is empty or a grant fails</h2>
+<p>Implement <code>ICheatInventoryProvider</code> for your project's inventory and make it discoverable for the selected player. Supply inventory rows and, optionally, approved catalog entries. Use <code>Aelichor.List</code> to inspect the actual item and instance IDs. Respect the configured quantity limit and your provider's validation.</p>
+<p>The toolkit has no built-in item database or equipment rules. Follow <a href="#provider-integration">provider integration</a>.</p>
+<h2 id="troubleshooting--a-reflection-field-disappears-in-a-packaged-development-game">A reflection field disappears in a packaged Development game</h2>
+<p><code>SparkCheat</code> metadata discovery is editor-only. Configure the component's serialized <code>ExposedProperties</code> and <code>ExposedActions</code> explicitly for packaged Development builds. Check property paths and action signatures against the <a href="#provider-integration--option-a-reflection-provider-component">provider integration guide</a>.</p>
+<h2 id="troubleshooting--a-custom-provider-does-not-appear-as-a-menu-tab-or-console-command">A custom provider does not appear as a menu tab or console command</h2>
+<p>Version 1.0.0 has three stock tabs: Attributes, Inventory, and Utilities. Generic providers are public API extension points. The release has no generic provider editor, <code>Provider.Set</code> command, or <code>Provider.Action</code> command. Create a project-specific entry point to use custom provider fields and actions.</p>
+<h2 id="troubleshooting--remote-commands-or-another-player-targets-are-denied">Remote commands or another-player targets are denied</h2>
+<p>Check the server's three independent settings: remote access, other-player targeting, and global commands. A client cannot enable its own access. Revoking access removes a remote bridge, and the server validates subsequent requests against its current permissions.</p>
+<p>Console player commands default to the requester, independently of the selected menu player. Copy a player ID from <code>Aelichor.List</code> and use <code>-Player=&lt;id&gt;</code> only when the server permits that target. See <a href="#multiplayer-and-security">multiplayer and security</a>.</p>
+<h2 id="troubleshooting--kill-all-enemies-finds-no-actors">Kill All Enemies finds no actors</h2>
+<p>Configure <strong>Enemy Actor Tag</strong> and apply that actor tag to the intended actors on the authority. The default is <code>None</code>. Actor tags and registered GAS gameplay tags are different systems.</p>
+<h2 id="troubleshooting--a-gameplay-tag-command-is-rejected">A gameplay-tag command is rejected</h2>
+<p>The tag must already be registered in the project. Use its exact name. <code>GodModeLooseTag</code> is optional and should refer to a tag your damage/GAS implementation understands.</p>
+<h2 id="troubleshooting--pause-ai-leaves-some-movement-or-effects-running">Pause AI leaves some movement or effects running</h2>
+<p>AI pause covers brain-driven decisions/services and active path following. Independent timers, physics, ability tasks, custom attack systems, and already emitted projectiles or effects can require project-specific pause or cancellation handling. See the <a href="#verification-ai-pause--scope">verified scope</a>.</p>
+<h2 id="troubleshooting--the-world-keeps-running-while-the-menu-is-open">The world keeps running while the menu is open</h2>
+<p>The menu blocks the local player's controls. It does not pause simulation or grant immunity. Press <strong>Pause/Break</strong> or use the Utilities pause action. If testing Unreal's real pause behavior, select <strong>Authoritative Game Pause</strong> and verify the project's pause-aware input and networking. See <a href="#settings--pause">settings</a>.</p>
+<h2 id="troubleshooting--a-command-name-from-an-older-build-is-missing">A command name from an older build is missing</h2>
+<p>Run <code>Aelichor.Help</code> for the 19 registered release commands. Run/director controls, refill-vitals, cooldown reset, pickup cleanup, forced respawn, and generic provider console commands were removed. Normal project death and automatic respawn remain project behavior. See the <a href="#console-commands">console reference</a> and <a href="#changelog">changelog</a>.</p>
+<h2 id="troubleshooting--collect-useful-diagnostic-information">Collect useful diagnostic information</h2>
+<p>Record the toolkit version, exact Unreal Engine version, Win64 build configuration, network role, configured permissions, reproduction steps, and the command/result from the game console or Output Log. Console output uses <code>LogAelichorCheatConsole</code>. Bridge logs identify requester, target, operation, result, and message.</p>
+<p>The <a href="#verification-packaging">release verification pages</a> describe the tested scope. Historical Lyra automation harnesses and evidence paths refer to the publisher's test project and are not part of the customer plugin.</p></section><section class="chapter" id="third-party-notices"><h2>Third-party notices</h2><p>No third-party source code, binary libraries, fonts, media, or content assets are bundled with this plugin.</p><p>The plugin uses only Unreal Engine modules and APIs supplied under the applicable Unreal Engine and Fab agreements.</p></section></main></div><script>
+const chapters=[...document.querySelectorAll('.chapter')];const links=[...document.querySelectorAll('[data-chapter]')];const search=document.querySelector('#search');const status=document.querySelector('#status');function filter(){const query=search.value.toLowerCase().trim();let count=0;for(const chapter of chapters){const visible=!query||chapter.textContent.toLowerCase().includes(query);chapter.hidden=!visible;if(visible)count++;}for(const link of links)link.hidden=document.getElementById(link.dataset.chapter).hidden;status.textContent=count+' chapters shown';}search.addEventListener('input',filter);document.querySelector('#print').addEventListener('click',()=>window.print());window.addEventListener('hashchange',()=>{const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(target&&target.closest('.chapter')?.hidden){search.value='';filter();target.scrollIntoView();}});filter();
+</script></body></html>

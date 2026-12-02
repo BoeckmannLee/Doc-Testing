@@ -1,0 +1,46 @@
+FREQUENTLY ASKED QUESTIONS
+
+Is this Blueprint-only?
+No. It is a C++ plugin with Blueprint-exposed components and functions. You can
+configure navigation and adapt the supplied UMG examples with Blueprints.
+Compiling or changing native source requires a compatible Unreal C++ toolchain.
+
+Can I use my own icons and UI artwork?
+Yes. Icon profiles expose artwork/presentation settings. Adapt the supplied UMG
+examples or build widgets derived from the native map/compass widget classes.
+
+Does multiplayer work?
+Replicated pings and remote-player marker examples are included. The companion
+application demonstrates listen hosting and joining by address. Your own game
+must supply its networking, replicated pawns and gameplay authority setup.
+
+How many players have been tested?
+The companion demo is configured for four. Packaged validation used one host
+and one client on the same PC. This is not a scalability benchmark or a player
+limit imposed on your own game.
+
+Can two demo instances run on one PC?
+Yes. Host one and join 127.0.0.1:7777 from the other.
+
+Are Steam, Epic Online Services or matchmaking included?
+No. The companion demo uses LAN/direct IP without matchmaking or a NAT relay.
+
+Which engine/platform is validated?
+Unreal Engine 5.8.4 on Windows 64-bit. Other engine versions and platforms have
+not been validated. Rebuild source against the version used by your project.
+
+Are the demo host/join menu and application source inside this plugin ZIP?
+No. The plugin contains the showcase level and navigation examples. The
+downloadable Windows application's frontend lives in a separate host module.
+
+Are quest, merchant and combat systems included?
+The level contains navigation/marker examples. Integrate these with your own
+gameplay systems; they are not complete quest, commerce or combat frameworks.
+
+Is exploration shared or saved between sessions?
+The supplied exploration fog is local to the player's capture. Team discovery
+and save-game persistence require your own integration.
+
+Are the Polyart environment and Synty UI textures from the trailer included?
+No. They are promotional assets only and are not included in this product.
+The plugin's included showcase uses simple artwork and a separate navigation lab.

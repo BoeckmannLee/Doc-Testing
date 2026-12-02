@@ -1,0 +1,92 @@
+INTEGRATION GUIDE
+
+WORKING EXAMPLES
+Start with /WorldNavigationToolkit/Maps/L_NavigationShowcase. Inspect PC_Demo,
+AC_Demo_MapSystem, A_Demo_MiniMapCapture and A_Demo_FullscreenMapCapture under
+/WorldNavigationToolkit/Demo. Simple map skins are under UI/Examples/MapsSimple;
+the simple compass skin is under UI/Examples/CompassSimple.
+
+GENERIC COMPONENT EXAMPLE
+/WorldNavigationToolkit/Player/Component/AC_MapSystem supplies the generic
+component defaults. It references the simple plugin-owned map widgets and
+Actors/A_MiniMapCapture and Actors/A_FullScreenMapCapture. Create/add the
+minimap from your local HUD as described below; the generic component does
+not provide the showcase HUD layout.
+
+MAPS AND CAPTURES
+1. Add a MapSystemComponent to your player controller. The supplied showcase
+   controller uses WNTShowcaseMapSystem, which demonstrates local widget setup.
+2. Set MiniMapCaptureActorClass and FullscreenMapCaptureActorClass to your
+   configured capture Blueprints. Component overrides take precedence over
+   Project Settings > Plugins > World Navigation Toolkit capture defaults.
+3. Configure MiniMapWidgetClass and FullscreenMapWidgetClass. For a base
+   MapSystemComponent, create/add your minimap widget from your local HUD and
+   call SetCaptureActor using GetMiniMapCaptureActor. WNTShowcaseMapSystem
+   provides an example that creates and positions this widget for you.
+4. Route your input action to ToggleFullscreenMap. The component creates the
+   configured fullscreen widget and associates it with the player's captures.
+5. Use the capture ZoomIn/ZoomOut controls or supplied map-widget zoom methods.
+
+Capture actors and navigation widgets belong to the local player. The example
+capture uses a show-only list: level actors with the Capture actor tag and
+registered proxy components provide geometry to draw. A gameplay actor's map
+icon is separate from the geometry drawn by the capture. Use the lab as the
+reference when setting up geometry in a new level.
+
+MARKERS AND ICON PROFILES
+Add MapIconComponent to an actor that should appear on the map. Assign an icon
+tag and presentation profile. MapIconProfileAsset data assets pair Gameplay
+Tags with an FMapIconProfile; the subsystem discovers these assets. The demo's
+DA_DemoLandmarkIcon is an example.
+
+Profiles configure Brush, optional MiniMapTexture, DrawSize, tint, opacity,
+scale, brightness, draw order, edge clamping and fog policy. Component settings
+provide overrides, an optional component/socket anchor and a world offset.
+SetIconTag and SetIconProfile are exposed for runtime configuration. Supply
+valid artwork: a tag alone does not create an image.
+
+Available, Active, Completed, Depleted and Disabled marker states can reflect
+confirmed gameplay state through the MapMarkerStateSource interface. Your
+quest, merchant, inventory and combat logic remains part of your game.
+
+COMPASS
+Add CompassComponent to the player pawn and create UW_CompassSimple for the
+local player. Its owner resolves that pawn's compass component. Add
+CompassMarkerComponent to tracked actors and configure the icon, tint, lane,
+distance display and other visibility settings. The showcase character includes
+remote-player map/compass markers; its own duplicate marker is hidden locally.
+
+The simple compass uses compact distance labels. The showcase HUD adjusts its
+width to clear the upper-right minimap and hides it when too little space is
+available. Adapt this layout to your own HUD and verify your target resolutions.
+
+FOG AND DISCOVERY
+Enable fog on the minimap capture and configure its reveal/world-size settings.
+The example fullscreen map consumes the same local exploration textures.
+Marker fog policies are AlwaysVisible, VisibleOnly, ExploredOnly and
+HiddenWhenUnexplored. Use persistent landmark profiles when appropriate.
+Exploration belongs to the local capture; shared team discovery and save-game
+persistence need your own integration. Multiplayer pings do not synchronize
+exploration textures between players.
+
+PROXIES
+MapProxyActor and MapProxyComponent register simplified geometry for captures.
+MapAutoProxyActor exposes BuildFromRoomAndCorridorSpecs, AddRoomProxy,
+AddCorridorProxy and ClearGeneratedProxyMeshes. Supply room centers, sizes and
+yaw, and corridor endpoints/widths in world coordinates. This generates geometry
+from specifications; it does not infer arbitrary architecture from a level.
+
+PINGS AND MULTIPLAYER
+Call TrySpawnPingAtCursor for a trace from the viewport center, or
+RequestPingAtWorldLocation with a world position and the danger flag. The map
+widgets also demonstrate clicking a map to place normal/danger pings.
+Requests route through the owning controller's replicated component to the
+server. The server owns the ping actor and its expiration. Location, tag,
+owner and lifetime are replicated. The demonstration keeps one active ping per
+player and uses an eight-second lifetime.
+
+For remote-player markers, place the marker components on replicated pawns and
+ensure the host replicates movement. The example character demonstrates this
+setup. Arbitrary actor artwork/styles are not automatically replicated just
+because an icon component exists; initialize consistent styles on each peer.
+Use your own project's authority and relevancy rules for gameplay integration.

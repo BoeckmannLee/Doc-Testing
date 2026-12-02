@@ -1,0 +1,155 @@
+{
+  "product": "Aelichor Cheat Toolkit",
+  "version": "1.0.0",
+  "engine_versions": [
+    "5.7",
+    "5.8"
+  ],
+  "platform": "Win64",
+  "migrated_on": "2026-11-26",
+  "source_site": null,
+  "source_kind": "Local release documentation; user approved creating docs when no existing ChatGPT Site was identified",
+  "source_root": "C:\\Users\\Lee Boeckmann\\OneDrive\\Documents\\ChatGPT\\Cheat Tool\\fab-plugin-release\\source\\AelichorCheatToolkit",
+  "migrated_pages": 15,
+  "added_pages": [
+    "using-the-toolkit",
+    "settings",
+    "troubleshooting",
+    "downloads",
+    "third-party-notices"
+  ],
+  "rewritten_links": 15,
+  "pages": [
+    {
+      "source": "README.md",
+      "destination": "docs/aelichor-cheat-toolkit/overview.md",
+      "source_sha256": "6185dc63e326e4a87419f08dabaa698962833f96518189740ebd25294dd270f9",
+      "archive_sha256": "37cd865ac5ccbde12991e40e5eb8a1ad7280a9a4206ba38c32b73af7b3e616fb"
+    },
+    {
+      "source": "Documentation/01_GettingStarted.md",
+      "destination": "docs/aelichor-cheat-toolkit/quick-start.md",
+      "source_sha256": "9197ecff18b992282447aa131e532f3150afa8edd33c22503f5d88ac4268d0ae",
+      "archive_sha256": "06e622e1208b436947c18ff49ea64ff96aeca2c86dcf537449d904b937d8fb9c"
+    },
+    {
+      "source": "Documentation/02_ProviderIntegration.md",
+      "destination": "docs/aelichor-cheat-toolkit/provider-integration.md",
+      "source_sha256": "2d765df1bedb4beeeac1aba5ff1dd8f949c9d40022880cca188a0a6aef385d61",
+      "archive_sha256": "2d765df1bedb4beeeac1aba5ff1dd8f949c9d40022880cca188a0a6aef385d61"
+    },
+    {
+      "source": "Documentation/03_MultiplayerAndSecurity.md",
+      "destination": "docs/aelichor-cheat-toolkit/multiplayer-and-security.md",
+      "source_sha256": "06b192be3128c816e5fa9ab6b0f67e4d989267b86d457d89b93a89860bbae974",
+      "archive_sha256": "06b192be3128c816e5fa9ab6b0f67e4d989267b86d457d89b93a89860bbae974"
+    },
+    {
+      "source": "Documentation/06_APIReference.md",
+      "destination": "docs/aelichor-cheat-toolkit/api-reference.md",
+      "source_sha256": "cf7d629fedf72c0a0c91cdc04c6242eb8f0fd7a1f66d27286f2afd16dc06ff4a",
+      "archive_sha256": "cf7d629fedf72c0a0c91cdc04c6242eb8f0fd7a1f66d27286f2afd16dc06ff4a"
+    },
+    {
+      "source": "Documentation/07_ConsoleCommands.md",
+      "destination": "docs/aelichor-cheat-toolkit/console-commands.md",
+      "source_sha256": "31d77584a88d469a731aaf3a56c5b769e939edbcf0d78e6383ffb45be29f4eff",
+      "archive_sha256": "31d77584a88d469a731aaf3a56c5b769e939edbcf0d78e6383ffb45be29f4eff"
+    },
+    {
+      "source": "CHANGELOG.md",
+      "destination": "docs/aelichor-cheat-toolkit/changelog.md",
+      "source_sha256": "226ea764f4a8654aece9eabdba893360c90ea12b256b729c18abbf6f0c81bec0",
+      "archive_sha256": "226ea764f4a8654aece9eabdba893360c90ea12b256b729c18abbf6f0c81bec0"
+    },
+    {
+      "source": "Documentation/08_ConsoleInGameVerification.md",
+      "destination": "docs/aelichor-cheat-toolkit/verification/console-gameplay.md",
+      "source_sha256": "d5788ac5e08424a6392d9ce8e24cd43dc1c7f29817f54fee67dadff2b87b762c",
+      "archive_sha256": "d5788ac5e08424a6392d9ce8e24cd43dc1c7f29817f54fee67dadff2b87b762c"
+    },
+    {
+      "source": "Documentation/10_MultiplayerConsoleVerification.md",
+      "destination": "docs/aelichor-cheat-toolkit/verification/multiplayer-console.md",
+      "source_sha256": "42edc706c894af5b709103ab99cd782471d856b2d79225c9ed88bb47a23c52ac",
+      "archive_sha256": "42edc706c894af5b709103ab99cd782471d856b2d79225c9ed88bb47a23c52ac"
+    },
+    {
+      "source": "Documentation/11_MaxHealthVerification.md",
+      "destination": "docs/aelichor-cheat-toolkit/verification/max-health.md",
+      "source_sha256": "c714b335b3e2e62f1b0e9143b0d229d0d67276d0728c0a4383bde9fbaf56496e",
+      "archive_sha256": "c714b335b3e2e62f1b0e9143b0d229d0d67276d0728c0a4383bde9fbaf56496e"
+    },
+    {
+      "source": "Documentation/12_AIPauseVerification.md",
+      "destination": "docs/aelichor-cheat-toolkit/verification/ai-pause.md",
+      "source_sha256": "0cc724da110b70329f04f8e9ec742dc4487f4ca00cda32b4036cc57a99bacb75",
+      "archive_sha256": "0cc724da110b70329f04f8e9ec742dc4487f4ca00cda32b4036cc57a99bacb75"
+    },
+    {
+      "source": "Documentation/13_MenuInputVerification.md",
+      "destination": "docs/aelichor-cheat-toolkit/verification/menu-input.md",
+      "source_sha256": "3fadf06c4b9df332bb8db8fad8f5c7cfb8d53328842763cfc4e6764f10c2e8fa",
+      "archive_sha256": "3fadf06c4b9df332bb8db8fad8f5c7cfb8d53328842763cfc4e6764f10c2e8fa"
+    },
+    {
+      "source": "Documentation/14_PackagingVerification.md",
+      "destination": "docs/aelichor-cheat-toolkit/verification/packaging.md",
+      "source_sha256": "0043836363e1f03cf27ce4f574025823138e9d474339146ef39f8269ed4a6506",
+      "archive_sha256": "0043836363e1f03cf27ce4f574025823138e9d474339146ef39f8269ed4a6506"
+    },
+    {
+      "source": "Documentation/04_PackagingForFab.md",
+      "destination": "docs/aelichor-cheat-toolkit/publisher/packaging.md",
+      "source_sha256": "4207fc4f6f862033a7e1f4ae47e1c08f37ee0048c723f1978616ef91313fbab0",
+      "archive_sha256": "4207fc4f6f862033a7e1f4ae47e1c08f37ee0048c723f1978616ef91313fbab0"
+    },
+    {
+      "source": "Documentation/05_ReleaseTestPlan.md",
+      "destination": "docs/aelichor-cheat-toolkit/publisher/release-test-plan.md",
+      "source_sha256": "1ec1f62d6b4d4615d1a2c552a16953adcf38793e062098648deee03844829730",
+      "archive_sha256": "24f2b6bf0ec6a0f702f023cfebae84b8ebeaa762c047a2993769a416d837cbe6"
+    }
+  ],
+  "downloads": [
+    {
+      "destination": "static/downloads/aelichor-cheat-toolkit/aelichor-cheat-toolkit-docs-1.0.0.zip",
+      "sha256": "22887a31eea0dea0a6fda184a7c60162b202b1bc1b02c0261accd69384b66450",
+      "bytes": 64252
+    },
+    {
+      "destination": "static/downloads/aelichor-cheat-toolkit/Manual.html",
+      "sha256": "336201747d6c5d6a3d704079be76eab91d86269c7c84fbe0c212b5a675051bf8",
+      "bytes": 102892
+    },
+    {
+      "destination": "static/downloads/aelichor-cheat-toolkit/ThirdPartyNotices.txt",
+      "sha256": "56d557fcc2d6ceb1b830d1072bccf021d6626f2a4fb241e10ccce79bc0e654f6",
+      "bytes": 258
+    }
+  ],
+  "reference_sources": [
+    {
+      "source": "Config/DefaultAelichorCheatToolkit.ini",
+      "source_sha256": "45420d9953e98826da224ea1e8b945a2df01196d4b8d73702bd9af9ed5575cd4"
+    },
+    {
+      "source": "Source/AelichorCheatToolkit/Public/Settings/CheatDeveloperSettings.h",
+      "source_sha256": "2df796aa7c98f912ae8ec260cd6877c4c39e87e57781de308eb830563622922c"
+    },
+    {
+      "source": "Source/AelichorCheatToolkit/Private/CheatBridge.cpp",
+      "source_sha256": "87e5981244b4ce2b25224dcb7c01f30662af7c6803b5e30d2292f82839054365"
+    },
+    {
+      "source": "Source/AelichorCheatToolkit/Private/UI/CheatMenuWidget.cpp",
+      "source_sha256": "19e7c69096f589b2edc09c8277a6cd7d9802dde395a27c4057820147d48124f5"
+    }
+  ],
+  "documentation_updates": [
+    {
+      "date": "2026-11-26",
+      "change": "Document K as the menu hotkey in online pages, configuration examples, offline HTML, and the documentation ZIP."
+    }
+  ]
+}

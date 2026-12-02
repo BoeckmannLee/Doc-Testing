@@ -1,0 +1,27 @@
+WORLD NAVIGATION TOOLKIT 1.0.0 - SUBMISSION PREPARATION
+
+- Carried forward the validated multiplayer movement, station travel and enemy
+  patrol replication fixes from the companion demo's plugin copy.
+- Retained player markers, compact compass distances, compass clipping fixes
+  and responsive compass/minimap spacing.
+- Added explicit editor categories required by engine-plugin compilation.
+- Added direct C++ includes required by strict non-unity/no-PCH builds.
+- Updated the Niagara vector parameter call to the FName API.
+- Made saved icon-profile discovery deterministic during cooking and marked
+  demonstration world labels as culture invariant.
+- Fixed minimap capture creation when no project default class is configured;
+  component capture-class overrides now take precedence.
+- Corrected normal/danger ping tag consistency for viewport-center requests.
+- Selected the simple compass as the native showcase HUD default.
+- Excluded Synty content, ornate promotional UI wrappers and authoring-project
+  assets. The simple compass uses an engine-provided font.
+- Declared required engine dependencies for isolated showcase use.
+- Added installation, integration, showcase, FAQ and asset-notice documentation.
+- Set product metadata to Aelichor and scoped the validated target to Win64.
+
+See the separate submission validation report for the build and asset checks.
+
+CONTENT REBUILD 02
+- Included the updated generic AC_MapSystem component and capture examples.
+- Rebound its authoring-project UI references to the included simple widgets.
+- Retained all submission C++ fixes and promotional-art exclusions.

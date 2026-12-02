@@ -1,0 +1,72 @@
+INSTALLATION AND REQUIREMENTS
+
+Tested: Unreal Engine 5.8.4, Windows 64-bit.
+Module: WorldNavigationToolkitRuntime (Runtime).
+Source compilation needs the C++ toolchain supported by your Unreal install.
+Validation used Visual Studio 2022 / MSVC 14.44 and Windows SDK 10.0.22621.0.
+These are the tested tools, not a claim of a minimum hardware specification.
+
+INSTALL
+1. Extract this archive so your project contains:
+   YourProject/Plugins/WorldNavigationToolkit/WorldNavigationToolkit.uplugin
+2. Regenerate project files where appropriate and rebuild the Editor target.
+3. Enable World Navigation Toolkit in Edit > Plugins, then restart the editor.
+4. In the Content Browser settings, enable Show Plugin Content.
+
+ENGINE PLUGINS
+The descriptor enables EnhancedInput, CommonUI, Niagara, ControlRig,
+ControlRigSpline, ACLPlugin, FullBodyIK and ModelViewViewModel. AnimationData
+is enabled for Editor targets. The additional animation/rig dependencies are
+used by the included Unreal template character and showcase content. No
+Polyart or Synty pack is required.
+
+PROJECT CONFIGURATION
+Merge the following settings into your project configuration; retain any
+compatible custom subclasses already used by your own game.
+
+Config/DefaultEngine.ini:
+[/Script/Engine.Engine]
+GameViewportClientClassName=/Script/CommonUI.CommonGameViewportClient
+
+Config/DefaultInput.ini:
+[/Script/Engine.InputSettings]
+DefaultPlayerInputClass=/Script/EnhancedInput.EnhancedPlayerInput
+DefaultInputComponentClass=/Script/EnhancedInput.EnhancedInputComponent
+
+RUN THE INCLUDED LEVEL
+Open /WorldNavigationToolkit/Maps/L_NavigationShowcase and press Play.
+Its world settings select GM_Demo, PC_Demo, HUD_Demo and the plugin-owned
+third-person character. You do not need the original author's game module,
+project content, authoring scripts or editor bridge.
+
+The lab is intended for dynamic lighting. The standalone demo was packaged
+with static lighting disabled, motion blur disabled and automatic exposure
+disabled. Match exposure/lighting to your own project's presentation.
+
+PACKAGING A GAME THAT USES THE SHOWCASE
+Add the showcase map to Maps to Include in a Packaged Build. To include the
+demonstration's path-loaded input contexts and icons, add these directories
+under Additional Asset Directories to Cook:
+  /WorldNavigationToolkit/Demo
+  /WorldNavigationToolkit/UI
+  /WorldNavigationToolkit/Materials
+
+Equivalent DefaultGame.ini entries:
+[/Script/UnrealEd.ProjectPackagingSettings]
++MapsToCook=(FilePath="/WorldNavigationToolkit/Maps/L_NavigationShowcase")
++DirectoriesToAlwaysCook=(Path="/WorldNavigationToolkit/Demo")
++DirectoriesToAlwaysCook=(Path="/WorldNavigationToolkit/UI")
++DirectoriesToAlwaysCook=(Path="/WorldNavigationToolkit/Materials")
+
+For a game using only selected toolkit assets, configure cooking for your own
+referenced assets instead of including the whole demonstration. Package each
+target configuration and verify the cooked build before distribution.
+
+COMMON SETUP ISSUES
+- No content visible: enable Show Plugin Content and open the plugin's map.
+- Missing module: compile against the matching Unreal version and toolchain.
+- Common UI warnings: check GameViewportClientClassName above.
+- Character does not move: check Enhanced Input settings and input mappings.
+- Missing cooked icons/input: include the demo directories listed above.
+- Blank capture: check capture geometry/proxies and capture actor choices as
+  described in INTEGRATION.txt.

@@ -1,0 +1,43 @@
+SHOWCASE LEVEL AND MULTIPLAYER
+
+Open /WorldNavigationToolkit/Maps/L_NavigationShowcase in Unreal and press Play.
+The simple lab contains Merchant Square, East Archive, South Foundry and West
+Observatory, with landmark, merchant, quest, enemy and player markers.
+
+CONTROLS
+WASD / Mouse / Space   Move, look and jump
+M or Tab              Open/close the fullscreen map
+Mouse wheel           Zoom the active map
+Q or middle mouse     Normal ping at the crosshair
+E                     Danger ping at the crosshair
+Fullscreen left click Normal ping at clicked position
+Fullscreen right click Danger ping at clicked position
+F                     Toggle exploration fog
+1 / 2 / 3 / 4         Visit a navigation station
+Home                  Return to the central hub
+
+MULTIPLAYER IN THE EDITOR
+Use Play settings with two players and Play as Listen Server to inspect the
+host/client navigation behavior. Replication testing requires separate player
+worlds, not two cameras in one world. Other players have map/compass markers.
+Normal and danger pings are shared and expire. Station travel and the enemy
+patrol run under server authority. Test your final game in a packaged build.
+
+COMPANION WINDOWS DEMO
+The downloadable WorldNavigationToolkitDemo-Windows.zip is separate from this
+source plugin archive. Extract the complete demo folder and run
+NavigationShowcaseDemo.exe. Its native frontend offers Play Solo, Host
+Multiplayer, Join by Address and Leave Session. That application module/frontend
+is not part of the source plugin contained in this ZIP.
+
+To test on one PC, run two demo instances, host one and join 127.0.0.1:7777 from
+the other. For LAN use the host's local IPv4 address. For Internet direct-IP
+connections the host must be reachable and UDP 7777 forwarded appropriately.
+There is no matchmaking, Steam/EOS service, NAT relay or automatic LAN browser.
+The companion session is configured for four players; packaged validation used
+one host and one client on localhost. No packaged dedicated server is supplied.
+
+The companion Windows application requires DX12 / Shader Model 6 graphics and
+the Microsoft Visual C++ runtime (installer supplied in its own download).
+Those are requirements of that demo build; configure your game renderer to
+suit your project's targets. Other platforms/engine releases are not validated.

@@ -1,0 +1,29 @@
+Stylized Liquid Toolkit
+Original texture sources
+
+These five replacements were created for the toolkit using Codex-assisted procedural drawing.
+The source PNGs were rendered locally from new curves, analytic lighting, and seeded bubble placement.
+The generator uses no third-party images or pixels from the earlier textures.
+
+The textures retain their Unreal object paths and the 1254 × 1254 source dimensions.
+The checksums below identify the imported PNGs.
+
+T_UI_Liquid_Bubbles
+Sparse tileable ambient bubbles with optical rims and glints.
+Source SHA-256 f7de6f7df5e90481d400f76d8e1adea9a7fd673bcdecc8b710f3c50fe1789c4c
+
+T_RecoveryBubbles
+A brighter tileable mix of large bubbles, small bubbles, and clusters.
+Source SHA-256 30800b64b05e622c35b4c989d27808830980e6caa7c7953ebcd426eaf81521f4
+
+T_UI_ExampleMask
+A drawn beveled-octagon fill mask for the generic UI examples.
+Source SHA-256 35d175ff04d372bf5029360ab1319a802921538f0a5f450cf1bde21446699011
+
+T_Potion_Glass
+A drawn round flask with translucent walls, a glass lip, and specular highlights.
+Source SHA-256 2945e00c2a41ffe8f12d15f690a40a9a4d91b821d2498e470f45af7bc7cb61e5
+
+T_Potion_Mask_Filled
+A drawn fill silhouette aligned with the glass flask.
+Source SHA-256 185bb3c08309f805060d70e681b856fe7e39308f116490ce44471d08f5ef4349

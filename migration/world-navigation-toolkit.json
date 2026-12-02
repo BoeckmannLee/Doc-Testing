@@ -1,0 +1,452 @@
+{
+  "product": "World Navigation Toolkit",
+  "version": "1.0.0",
+  "engine_tested": "5.8.4",
+  "platform": "Win64",
+  "created_on": "2026-11-26",
+  "archive_revision": 3,
+  "content_revision": 2,
+  "source_kind": "Release text documentation expanded and checked against release C++ headers and implementation",
+  "source_root": "C:\\RockUnreal\\MapToolkit\\ProductSubmission\\Rebuilds\\Revision-03\\Release\\WorldNavigationToolkit",
+  "source_archive_sha256": "4e0716f76717a00cac66d9722ec648862a057a57c6705a6cd5b48372a8f86487",
+  "source_files": [
+    {
+      "path": "CHANGELOG.txt",
+      "sha256": "dee70bb4ca8b366b6b89ee5c63655b7bfd19a2c4be51e7695bdac3b4ea3a7950"
+    },
+    {
+      "path": "Content/Demo/DemoDependencies.json",
+      "sha256": "c863f377cddf944cf36f4bd4222f02633af87f69081e8f2c3a76fbe6463f996c"
+    },
+    {
+      "path": "Content/Demo/README.txt",
+      "sha256": "12af7cdda961c59609fa27b5555f751585c4ec3500fd5d7bd5fe3cb134b563b9"
+    },
+    {
+      "path": "Documentation/ASSET-NOTICES.txt",
+      "sha256": "978bd97272226cef1a3a9330f321545bd55ea0df4f0ab148bcbe0b736e058fc0"
+    },
+    {
+      "path": "Documentation/FAQ.txt",
+      "sha256": "d93745fbf4bb21d60b0f737e97478586f9d3887bb6ca85f9db772065c4329114"
+    },
+    {
+      "path": "Documentation/INTEGRATION.txt",
+      "sha256": "7d49e4d520361b2b2f5e4ab0de799ba0be547cb838a18b533fad816627df97ed"
+    },
+    {
+      "path": "Documentation/SETUP.txt",
+      "sha256": "def2f8b349adc502d09644212bc656a7eab16b11d82d80c7f23f070391c1358b"
+    },
+    {
+      "path": "Documentation/SHOWCASE.txt",
+      "sha256": "55d27af66da58106c1d80130ea88da5add84d9098e1d450bc20590963aca121c"
+    },
+    {
+      "path": "Documentation/VALIDATION.txt",
+      "sha256": "9dd7632c0ae231c8c39b224151f0093fd7d3046d768c6ee4c72bd47cf1bb09f0"
+    },
+    {
+      "path": "README.txt",
+      "sha256": "5564c80857a176d2cb718a1eb09bc758a91121fbe88c1e6bd0483d375348b25e"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/Captures/FullScreenMapCaptureActor.cpp",
+      "sha256": "7cc55aa5d365da3334812293486034d6e8e73147dbe6be98fd81f5e85daaf90b"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/Captures/MapCaptureActor.cpp",
+      "sha256": "2aa498f26ca633f1cb132260e346e7abf1c30392f7adc535d255482c485f2d15"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/Captures/MiniMapCaptureActor.cpp",
+      "sha256": "e16db27b37c047e355f9fbe512efcd7d28dd75972e8ec507506a5fae04d12b35"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/Compass/CompassSubsystem.cpp",
+      "sha256": "7993236b0985c4bcd57ba490bb5fcaca6fa9d454e91cd00e5ceae715572329ad"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/Compass/Components/CompassComponent.cpp",
+      "sha256": "75f1177875812e6eb0730dbf5f3d9c72c739d0e7c3e01cc73a852d6435b84faf"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/Compass/Components/CompassMarkerComponent.cpp",
+      "sha256": "db1d5acd1818b6b9d27e9381f4a213b85bbef93810361bf6af6c00b97e854a1d"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/Compass/UI/CompassMarkerWidget.cpp",
+      "sha256": "94b8ab19a0101f826271751a5ba4d1559b8e2474c5beba0125d8a18719a5a991"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/Compass/UI/CompassWidget.cpp",
+      "sha256": "748c747452500e99efe6804354382608c30457ddca68c339304eaaba42fe1ce2"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/Components/MapIconComponent.cpp",
+      "sha256": "9afca0b057d8686bbad0805f054a2652513adfd65d38c672872150ed9bfc9710"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/Components/MapSystemComponent.cpp",
+      "sha256": "15c077106349e1769cb7ae84a55a250f1109b613f0ca51c5c027c2bdfbd65a19"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/Demo/NPCs/WNTShowcaseEnemyMannequin.cpp",
+      "sha256": "cbd3bd0a1d40bf40e949f50adeeaaf9b2284d9e67cb4825a42a416715d989b23"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/Demo/NPCs/WNTShowcaseMerchant.cpp",
+      "sha256": "40d5bb58140acb1977ea254c0457ce8ae325b265d607a07676d4e5219e25b76a"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/Demo/NPCs/WNTShowcaseQuestMannequin.cpp",
+      "sha256": "c8c5c0610021b878ededff00829a5ed0a62bd3127a6607b2c2403f856e831336"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/Demo/WNTDemoCharacter.cpp",
+      "sha256": "5909c2acaa7adff82c6ed9592c5756ac075e5d909e86440de1916ff3a4ae68ec"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/Demo/WNTShowcaseController.cpp",
+      "sha256": "12856f111a9b77f4de44d7596314fd97a2985413d22655e29cc4cbaca0949ff8"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/Demo/WNTShowcaseHelpers.cpp",
+      "sha256": "38f7ff7db4aefc2332e6eda215bebe60ec3e441edbed8f32fec12f375837b994"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/Demo/WNTShowcaseHelpers.h",
+      "sha256": "a801667c4105dfc8dfe233394271390804b6bc5873f09db6b1e642ada5518643"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/Demo/WNTShowcaseHUD.cpp",
+      "sha256": "d43bf77fad541706ba682808605b9efb7fd89b9754ced829b9287610e54535cf"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/Demo/WNTShowcaseMapSystem.cpp",
+      "sha256": "9131154bf72c36c8dab853ff9d3b729193c7774a4c686557b2ea496bcb847a62"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/Demo/WNTShowcasePing.cpp",
+      "sha256": "ed0995608503fa1508d96835ee364f82b59f5fadf6e0ef5af68076340b59bfa2"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/MapSystemTags.cpp",
+      "sha256": "c436111674df5ce5dc44b773ca758c05c62caf411e07c292861f4d64e851b880"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/Pings/PingMarkerActor.cpp",
+      "sha256": "db238205f0197479052e2f56b7c0e5969587f1150ba233d2abfe143e3274c33a"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/Proxies/MapAutoProxyActor.cpp",
+      "sha256": "ac51951376f532b06e7d5c9beab8226a7c465cf504dbc9cb7e23f412ac46ea9a"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/Proxies/MapProxyActor.cpp",
+      "sha256": "195df6d4780f7766364912f97ef6bcd0f3bfb868d7ba000103b1d491dcc30f3d"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/Proxies/MapProxyComponent.cpp",
+      "sha256": "76ecc44d007c3fda678162c6a7f3706690eb2d51c877ff28e38f80d65b68fcb3"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/Settings/MapSettings.cpp",
+      "sha256": "c312da58d3e8f30a0349881160ebd59c431fcbdf23973e89a02b0dcae015aa36"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/System/MapSubsystem.cpp",
+      "sha256": "2610a6a0aa86926a1cd41d89933e30ac51740d4a6a443cd9a84db078c968f3b5"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/UI/DualIconWidget.cpp",
+      "sha256": "0709e6ee6919e0b588e43b8a1ebd545c8c8e4a430dea645af7da718f051ed8bd"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/UI/FullScreenMapWidget.cpp",
+      "sha256": "62b4fae7d26e6aee1412e95bce9fe09450b6cf61e7b9295875c4b03ea3edbed1"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/UI/MapIconWidget.cpp",
+      "sha256": "505a945f67d51f1fb4b4e2605fa9fadad985fe82bb00acc46feba0ba001b98da"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/UI/MiniMapWidget.cpp",
+      "sha256": "d9cbcb4b5effddac60ee9a4b818650e9fa8465f2f45fe33511aa16ba64a9b52b"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Private/WorldNavigationToolkitRuntimeModule.cpp",
+      "sha256": "ce997b204b90b9f2c86bdc5ce7af71a249e71a51beba617fdc7ad948efde2e31"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/Captures/FullScreenMapCaptureActor.h",
+      "sha256": "af1630675f392e0522ec4668bbdcd13442938401fe3bf444889d7862628ce189"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/Captures/MapCaptureActor.h",
+      "sha256": "656098a360a8c30aacda4d0e404090d0ec8d6f55ce09bad89c4d3c74b8550bfb"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/Captures/MiniMapCaptureActor.h",
+      "sha256": "b2117ac5efa4b2006f34641f22e04589da11809c95aad613510536dfc16e64b2"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/Compass/CompassSubsystem.h",
+      "sha256": "e80146bcceb396c09f3e069d5f4b6455330ee95a7115912ac1b3a5066ec202ad"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/Compass/Components/CompassComponent.h",
+      "sha256": "76553f2df235037c48ccb22deb33c2fce2a453316ed9dbfd3113032c4520ea66"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/Compass/Components/CompassMarkerComponent.h",
+      "sha256": "a76a394bc4f53a28146ddcedd9c1d5508c5a4bbf31ae22feb000820674695d6c"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/Compass/UI/CompassMarkerWidget.h",
+      "sha256": "64b9817081c954192aa1409bec9158859d056b0a5e7d5e98f1ad2d2e0aed8c71"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/Compass/UI/CompassWidget.h",
+      "sha256": "d9dfc56bad1b5fc6cb298b079c8154e5d44a94fe7515d7ef0cd58a1a0aa6cd90"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/Components/MapIconComponent.h",
+      "sha256": "bcd979a62cf2e86fc95f6258c135c33dff10db6dbe26bf605916dffdaf588f62"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/Components/MapSystemComponent.h",
+      "sha256": "af1803dcf4a15c508d57356c139722bebae5814671857ecce88f65b3090d262c"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/Data/MapIconProfile.h",
+      "sha256": "6a36205be3769236ceb24438c22f2ea854463b08bd21b8fbb66be4d3bbbfc1d8"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/Demo/NPCs/WNTShowcaseEnemyMannequin.h",
+      "sha256": "9a5bd7ac48ba240102393fc4f307c2e1a6ee89e769396c38c881704d96a0df17"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/Demo/NPCs/WNTShowcaseMerchant.h",
+      "sha256": "afe18021451cff0e39cbefac525ff46f51453cc432e7a646ead35fa314cd630c"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/Demo/NPCs/WNTShowcaseQuestMannequin.h",
+      "sha256": "db71df60a26521bcdec55ec39ef016f3d80c9f98e8d1916682498e35574e4029"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/Demo/WNTDemoCharacter.h",
+      "sha256": "151d2ac5d4668ac8eecdf482fc86d81d9726aa5b7ccf80af4e4de9b81ec3a4dc"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/Demo/WNTShowcaseController.h",
+      "sha256": "3580ccbb5ae08b6feb4685a88126d52efd2235aa1c4fd83b1b83b348c49f530c"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/Demo/WNTShowcaseHUD.h",
+      "sha256": "f48792a4d9b22e3aac451b0f704741bf6568d532fa55e8ec7a1d029f513a7669"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/Demo/WNTShowcaseMapSystem.h",
+      "sha256": "221e20943166a69ca50cf15b686fe03c1de2c811304ca3be5b2be86d5ece556f"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/Demo/WNTShowcasePing.h",
+      "sha256": "8b0803f854ced2640d051732afd4673712faeef3bef16701b5c31f0c8dbbd6f0"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/MapSystemTags.h",
+      "sha256": "b998466d30e97a286de4b621094850cb5b37999a92a726a7927b18e919ef9400"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/Pings/PingMarkerActor.h",
+      "sha256": "36760b0006ea7543152309e093ccafa581e4c3665758a0dff45410f8764e44c2"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/Proxies/MapAutoProxyActor.h",
+      "sha256": "fba338e09d861f8deb563ce445013569456c47d0cadfd298daff6285b46bd3a8"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/Proxies/MapProxyActor.h",
+      "sha256": "387245265914dd639ded066c2f92c96cd0f8cd64f5f8bc8683051c5faeddc960"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/Proxies/MapProxyComponent.h",
+      "sha256": "ac888e8b12258b9081a2d5eeaf45e95c18a91f99bc0518c154c7253df1295b8b"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/Settings/MapSettings.h",
+      "sha256": "6822ed213752825ef28b8d58e652af88df0d4d6c335dbc94a59d059dd1807cdc"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/System/MapSubsystem.h",
+      "sha256": "dd06b515b10dc4bc19b6aaae2f5d12505c6c1d405401e79c8827bc9f1835a395"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/UI/DualIconWidget.h",
+      "sha256": "be0b49be56b7ec52fc3460b961b75cbd08f56989b9b844d2d4519ddb91cdcff2"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/UI/FullScreenMapWidget.h",
+      "sha256": "22fb9e54222b4e3891485d0514ab17ffdcb724cb2a1b585599ae945853ce0758"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/UI/MapIconWidget.h",
+      "sha256": "0958c48e4c322afa18ed54d9b1d5101d091aa5104cf90e4dd6e79bfa667a1c24"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/UI/MiniMapWidget.h",
+      "sha256": "22fec77d371e43d40a1ffee462988fe3a5ee1b043e70d72a4f5530728f901c1d"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/Public/WorldNavigationToolkitRuntimeModule.h",
+      "sha256": "ae199a092efbc01c878e956e3ed6ceacea0c50e3377a0b1182c88b494e4b13bb"
+    },
+    {
+      "path": "Source/WorldNavigationToolkitRuntime/WorldNavigationToolkitRuntime.Build.cs",
+      "sha256": "517e902ef93978224108bc2c988ebbe74e76fb8f749e990fd8e6a620cf0229ff"
+    },
+    {
+      "path": "WorldNavigationToolkit.uplugin",
+      "sha256": "fa3479398a6808dd9011ccb1d0e1e0c44062bdd1a6d73d49ccc7ad2c3294cb0a"
+    }
+  ],
+  "pages": [
+    {
+      "destination": "docs/world-navigation-toolkit/api-reference.md",
+      "sha256": "f4a4d873e4d0b8834086333da7b8c814c4542516b6cbeaeebbf835b8c50b94b0"
+    },
+    {
+      "destination": "docs/world-navigation-toolkit/asset-notices.md",
+      "sha256": "d0db34af39776cd7174239fd6c9f73ba77d6e0a9f939a77f2339ae44abad8534"
+    },
+    {
+      "destination": "docs/world-navigation-toolkit/changelog.md",
+      "sha256": "074e692f9e5cbe8fa9adf58dd3e2719759486503d282e2d9701e488fbb33b1e3"
+    },
+    {
+      "destination": "docs/world-navigation-toolkit/compass.md",
+      "sha256": "37fe5e13a23d1f21193b0a9193f52f6af6812a0a5beb6d2ca94521b0ce8d92df"
+    },
+    {
+      "destination": "docs/world-navigation-toolkit/downloads.md",
+      "sha256": "98bc8b9040928c69db3875a2a60a0fa326c05cb8926acc69489ef53be9ecd20d"
+    },
+    {
+      "destination": "docs/world-navigation-toolkit/faq.md",
+      "sha256": "226d1c5c9d2c65382f902c88e152ad0f462d79043a99c3cb0bc1c12be5ae033d"
+    },
+    {
+      "destination": "docs/world-navigation-toolkit/fog-and-discovery.md",
+      "sha256": "018c56ae2e3b1a9592999edea8058a0ed4336ce508e04e9e0abf1fb961a4c62d"
+    },
+    {
+      "destination": "docs/world-navigation-toolkit/known-limitations.md",
+      "sha256": "a4f5708b79c13dd4c25dc606b9fb57fb325462113b9c5920e37dd0805b6aa86a"
+    },
+    {
+      "destination": "docs/world-navigation-toolkit/map-proxies.md",
+      "sha256": "fb3019641703362f8dccb3bdd6de3ee0b83b9405b8bb469c564783e7450e2e80"
+    },
+    {
+      "destination": "docs/world-navigation-toolkit/maps-and-captures.md",
+      "sha256": "f3b4dcf91491dcdc08c165d78e58bbf9f702fa894c6288161b6bca1d185e78c6"
+    },
+    {
+      "destination": "docs/world-navigation-toolkit/markers-and-profiles.md",
+      "sha256": "4b7cd70c7b843f09079b4d99b1fd6712dda6e6fee8a671bfb1763b3d074cef57"
+    },
+    {
+      "destination": "docs/world-navigation-toolkit/multiplayer.md",
+      "sha256": "2f62c349b98a64a0988fd1efefe19e0ea96f9cc8f36d50be031ed0306ee9568e"
+    },
+    {
+      "destination": "docs/world-navigation-toolkit/overview.md",
+      "sha256": "03adbd4d67ed33b3115bb23cb428e2b5cc178a89576546424c14a8e4050d73e8"
+    },
+    {
+      "destination": "docs/world-navigation-toolkit/packaging.md",
+      "sha256": "23db4308428c8b62af8c28df2e259e5e3bc10e8f1bbb8fe4323de8ac1a3a8010"
+    },
+    {
+      "destination": "docs/world-navigation-toolkit/pings.md",
+      "sha256": "fd89a610a2586119e0c916ca70dded072aeb05aafc7ac907613d404ee302d8af"
+    },
+    {
+      "destination": "docs/world-navigation-toolkit/project-setup.md",
+      "sha256": "a84f10bc3cc38d7e6dd0b3f0a3c0466f7f6c9c3ede367014be3f2b9397a777b6"
+    },
+    {
+      "destination": "docs/world-navigation-toolkit/quick-start.md",
+      "sha256": "ef6071a98eed1d2146fb48462a67af0ca735ffe02827eeced47cfaaab217a095"
+    },
+    {
+      "destination": "docs/world-navigation-toolkit/release-verification.md",
+      "sha256": "8afdc37b969b5ee8d8930331f27f0cdfffc1e2ce3ae5354d0ad58a5392df2fdf"
+    },
+    {
+      "destination": "docs/world-navigation-toolkit/settings.md",
+      "sha256": "883f5c26c78891585bcf264091500ceaa0982bf778c4e5f2aa840f721021091a"
+    },
+    {
+      "destination": "docs/world-navigation-toolkit/showcase.md",
+      "sha256": "d18c34ed61aba4405002ca80e7745478c9d6309c741bea843d204be196d480a2"
+    },
+    {
+      "destination": "docs/world-navigation-toolkit/troubleshooting.md",
+      "sha256": "17059ad94749072048c1ce25dc469d6c23b90fa36ae8839f42234b3148616ad5"
+    }
+  ],
+  "image_source": "Trailer/FAB-Listing-Package/Stills/Clean/12-showcase-demo.png",
+  "verification_note": "Recorded Unreal release validation is historical; Docusaurus checks validate documentation only.",
+  "downloads": [
+    {
+      "path": "static/downloads/world-navigation-toolkit/ASSET-NOTICES.txt",
+      "sha256": "978bd97272226cef1a3a9330f321545bd55ea0df4f0ab148bcbe0b736e058fc0"
+    },
+    {
+      "path": "static/downloads/world-navigation-toolkit/DemoDependencies.json",
+      "sha256": "c863f377cddf944cf36f4bd4222f02633af87f69081e8f2c3a76fbe6463f996c"
+    },
+    {
+      "path": "static/downloads/world-navigation-toolkit/Manual.html",
+      "sha256": "29f6dc25ae623e886aa511f61493f858c2ad882e661142a9d182b92b933bde28"
+    },
+    {
+      "path": "static/downloads/world-navigation-toolkit/original/CHANGELOG.txt",
+      "sha256": "dee70bb4ca8b366b6b89ee5c63655b7bfd19a2c4be51e7695bdac3b4ea3a7950"
+    },
+    {
+      "path": "static/downloads/world-navigation-toolkit/original/Documentation/ASSET-NOTICES.txt",
+      "sha256": "978bd97272226cef1a3a9330f321545bd55ea0df4f0ab148bcbe0b736e058fc0"
+    },
+    {
+      "path": "static/downloads/world-navigation-toolkit/original/Documentation/FAQ.txt",
+      "sha256": "d93745fbf4bb21d60b0f737e97478586f9d3887bb6ca85f9db772065c4329114"
+    },
+    {
+      "path": "static/downloads/world-navigation-toolkit/original/Documentation/INTEGRATION.txt",
+      "sha256": "7d49e4d520361b2b2f5e4ab0de799ba0be547cb838a18b533fad816627df97ed"
+    },
+    {
+      "path": "static/downloads/world-navigation-toolkit/original/Documentation/SETUP.txt",
+      "sha256": "def2f8b349adc502d09644212bc656a7eab16b11d82d80c7f23f070391c1358b"
+    },
+    {
+      "path": "static/downloads/world-navigation-toolkit/original/Documentation/SHOWCASE.txt",
+      "sha256": "55d27af66da58106c1d80130ea88da5add84d9098e1d450bc20590963aca121c"
+    },
+    {
+      "path": "static/downloads/world-navigation-toolkit/original/Documentation/VALIDATION.txt",
+      "sha256": "9dd7632c0ae231c8c39b224151f0093fd7d3046d768c6ee4c72bd47cf1bb09f0"
+    },
+    {
+      "path": "static/downloads/world-navigation-toolkit/original/README.txt",
+      "sha256": "5564c80857a176d2cb718a1eb09bc758a91121fbe88c1e6bd0483d375348b25e"
+    },
+    {
+      "path": "static/downloads/world-navigation-toolkit/world-navigation-toolkit-docs-1.0.0.zip",
+      "sha256": "2ed0097378999b6299b96a9b430ebf1591696a8413a3d0d2db3f44fd1bd37054"
+    }
+  ]
+}

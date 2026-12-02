@@ -1,0 +1,29 @@
+SUBMISSION VALIDATION
+
+Unreal Engine 5.8.4 / Windows 64-bit
+
+Strict BuildPlugin succeeded for UnrealEditor Development, UnrealGame
+Development and UnrealGame Shipping, with PCH/shared PCH/unity disabled.
+No C++ compiler warnings or errors in the successful build.
+
+109 included asset packages loaded; 18 Blueprints compiled.
+The dependency audit found no original /Game or NavigationToolkit game-module
+dependency, no Synty/Polyart dependency and no asset redirectors.
+
+25 isolated solo gameplay checks passed: character/input,
+movement, jumping, looking, markers, fullscreen map, zoom, pings,
+station travel and session cleanup.
+
+20 multiplayer checks passed in two standalone game processes
+(listen host/client): replicated players/markers, normal/danger pings, matching,
+expiry, server-authoritative station travel and enemy patrol.
+
+Windows cook of the showcase map and all included plugin assets succeeded.
+This is validation of the included plugin; no four-player scalability,
+remote Internet, other-platform or packaged dedicated-server claim is made.
+
+ARCHIVE REBUILD 03
+Source and content match content revision 2.
+Prior passing build, asset, gameplay and cook checks were retained
+after verifying their source/content hashes. The new archive was
+CRC-tested, extracted and compared file by file.

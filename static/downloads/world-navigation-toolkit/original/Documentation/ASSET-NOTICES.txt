@@ -1,0 +1,24 @@
+ASSET PROVENANCE AND EXCLUSIONS
+
+World Navigation Toolkit source and original supporting showcase/UI assets:
+Lee Boeckmann, publishing as Aelichor. Existing source copyright notices are
+retained. Your purchase and use are governed by the applicable Fab license.
+
+EPIC GAMES TEMPLATE CONTENT
+Content/Demo/Characters and Content/Demo/Input contain Unreal third-person
+template demonstration assets (Manny/Quinn, animation/rig/material/texture and
+input assets). Content/Demo/DemoDependencies.json records the copied package
+mapping. Epic's original notices in derived character source are retained.
+Engine/plugin dependencies remain supplied by Unreal Engine, not bundled as
+engine source or binaries in this archive. Engine-provided fonts are referenced
+from the user's Unreal installation.
+
+PROMOTIONAL ASSETS NOT INCLUDED
+The medieval environment from Polyart and UI textures from Synty shown in the
+in-game showcase trailer are used for presentation only. Neither asset pack is
+included in this source plugin ZIP. The ornate promotional UI wrappers are also
+excluded. The clean navigation lab and simple widgets demonstrate the product
+without requiring either pack.
+
+Trailer music, promotional video, thumbnails and rendered stills are separate
+listing media. They are not product source assets in this code package.

@@ -1,0 +1,39 @@
+:root {
+  --ifm-color-primary: #13756b;
+  --ifm-color-primary-dark: #11695f;
+  --ifm-color-primary-darker: #10645b;
+  --ifm-color-primary-darkest: #0d524b;
+  --ifm-color-primary-light: #158175;
+  --ifm-color-primary-lighter: #16867b;
+  --ifm-color-primary-lightest: #19998c;
+  --ifm-font-family-base: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --ifm-line-height-base: 1.7;
+  --ifm-code-font-size: 90%;
+  --ifm-heading-font-weight: 700;
+  --ifm-navbar-shadow: none;
+  --workshop-glow: #13a99312;
+  --docusaurus-highlighted-code-line-bg: #13756b15;
+}
+[data-theme='dark'] {
+  --ifm-color-primary: #69d9c3;
+  --ifm-color-primary-dark: #4bd1b7;
+  --ifm-color-primary-darker: #3ccdb1;
+  --ifm-color-primary-darkest: #2ba991;
+  --ifm-color-primary-light: #87e1cf;
+  --ifm-color-primary-lighter: #96e5d5;
+  --ifm-color-primary-lightest: #c3f1e7;
+  --ifm-background-color: #101821;
+  --ifm-background-surface-color: #15202b;
+  --ifm-card-background-color: #15202b;
+  --ifm-footer-background-color: #0c131b;
+  --workshop-glow: #1ab89f12;
+  --docusaurus-highlighted-code-line-bg: #69d9c31a;
+}
+.navbar { border-bottom: 1px solid var(--ifm-color-emphasis-200); }
+.navbar__title { font-size: 1rem; letter-spacing: -.02em; }
+.markdown h1 { letter-spacing: -.035em; }
+.markdown table { font-size: .9375rem; }
+.markdown table td { vertical-align: top; }
+.markdown code { overflow-wrap: anywhere; }
+.theme-doc-markdown { max-width: 100%; }
+.footer__copyright { color: #9daab5; font-size: .875rem; }
