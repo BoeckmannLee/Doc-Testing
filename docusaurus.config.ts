@@ -8,10 +8,10 @@ const config: Config = {
   favicon: 'img/workshop-mark.svg',
   future: {v4: true},
   // Set SITE_URL to the real origin before a production deployment.
-  url: process.env.SITE_URL || 'https://BoeckmannLee.github.io',
-  baseUrl: process.env.BASE_URL || '/aelichor-workshop/',
+  url: 'https://BoeckmannLee.github.io',
+  baseUrl: '/aelichor-workshop/',
   organizationName: 'BoeckmannLee', // Usually your GitHub org/user name
-  projectName: 'Aelichor-Workshop', // Usually your repo name
+  projectName: 'aelichor-workshop', // Usually your repo name
   trailingSlash: false, // Prevents duplicate URL issues on GitHub Pages
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'throw',
